@@ -108,9 +108,12 @@ def main():
     parser.add_argument("--env-file", type=Path, default=ROOT / ".env")
     parser.add_argument("--run-dir", type=Path)
     parser.add_argument("--recording", type=Path, help="Short spoken recording for the audio check")
+    parser.add_argument("--port", type=int, help="Local tutor port. Omit to select a free port.")
     args = parser.parse_args()
     if args.mode == "collect" and args.run_dir is None:
         parser.error("collect requires --run-dir from a previous smoke run")
+    if args.port is not None and args.mode != "voice":
+        parser.error("--port is only used with voice")
     env_file = args.env_file.resolve()
     if not env_file.is_file():
         parser.error("the project environment file was not found; use --env-file with the existing file")
@@ -128,10 +131,9 @@ def main():
         if health["exit_code"] or args.mode == "doctor":
             return health["exit_code"]
         if args.mode == "voice":
-            print("Open http://127.0.0.1:8765 after the tutor starts. Ask for gamma at 0.8c.", flush=True)
             return subprocess.call(
                 [sys.executable, "-m", "openai_api_lab", "--env-file", str(env_file),
-                 "--out", str(directory), "tutor"], cwd=ROOT,
+                 "--out", str(directory), "tutor", "--port", str(args.port if args.port is not None else 0)], cwd=ROOT,
             )
         return smoke(directory, env_file, recording)
     except (ValueError, OSError) as error:

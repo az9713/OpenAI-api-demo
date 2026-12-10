@@ -7,6 +7,7 @@ from threading import Lock, Timer
 import httpx
 import sympy as sp
 from flask import Flask, Response, abort, jsonify, request
+from werkzeug.serving import make_server
 
 from .api import API, APIError, STRING, object_schema, output_text
 
@@ -133,5 +134,11 @@ def create_app(api_factory, *, duration=180):
 
 
 def serve_tutor(key, out, port):
+    if not 0 <= port <= 65535:
+        raise ValueError("Port must be between 0 and 65535. Use 0 to select a free port.")
+    host = "127.0.0.1"
     app = create_app(lambda: API(key, out))
-    app.run(host="127.0.0.1", port=port, threaded=True, use_reloader=False)
+    with make_server(host, port, app, threaded=True) as server:
+        print(f"Voice tutor is ready at http://{host}:{server.server_port}/", flush=True)
+        print("Open that address and ask for the Lorentz factor at 0.8c.", flush=True)
+        server.serve_forever()

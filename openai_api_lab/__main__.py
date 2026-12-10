@@ -50,7 +50,7 @@ def parser():
     images.add_argument("--quality", choices=["low", "medium", "high"], default="low")
     images.add_argument("--model", default="gpt-image-2.6-flare")
     tutor = sub.add_parser("tutor", help="8 · Local browser voice tutor")
-    tutor.add_argument("--port", type=int, default=8765)
+    tutor.add_argument("--port", type=int, default=0, help="Local TCP port (default: select a free port)")
     repo = sub.add_parser("maintain", help="9 · Hosted repository maintenance agent")
     repo.add_argument("fixture", type=Path)
     submit = sub.add_parser("batch-submit", help="10 · Submit Sol and Astra benchmark jobs")
