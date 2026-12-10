@@ -1,0 +1,101 @@
+{
+  "deep_dive": {
+    "sections": 3,
+    "evidence_ids_per_section": [
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5
+      ]
+    ]
+  },
+  "archive": {
+    "embeddings": {
+      "document_recall_at_5": 1.0,
+      "questions": 1
+    },
+    "file_search": {
+      "document_recall_at_5": 1.0,
+      "questions": 1
+    }
+  },
+  "release_evidence": {
+    "claim": "OpenAI's Batch API advertises a 24-hour completion window.",
+    "verdict": "True",
+    "tool_searches": 2,
+    "cited_urls": 4,
+    "uncorrelated_urls": 0
+  },
+  "vision": {
+    "cases": 1,
+    "expected": "intact",
+    "observed": "indeterminate",
+    "views_requested": [
+      "front",
+      "rear",
+      "side"
+    ],
+    "accuracy": 0.0
+  },
+  "code_interpreter": {
+    "ranked_cells": 36,
+    "top_row": {
+      "temperature": 4.0,
+      "soft_weight": 0.4,
+      "mean_accuracy": 78.0,
+      "runs": 1
+    },
+    "equal_to_local_ranking": true
+  },
+  "audio": {
+    "segments": 1,
+    "chapters": 1,
+    "mp3_bytes": 155520
+  },
+  "voice": {
+    "session_started": true,
+    "calculation": "For beta = 4/5, the Lorentz factor gamma is 5/3, approximately 1.66666667."
+  },
+  "maintenance": {
+    "validated_links": [
+      "audio.html",
+      "models.html",
+      "tools.html"
+    ],
+    "followup_returned": true
+  },
+  "batch": {
+    "gpt-6.2-sol": {
+      "status": "completed",
+      "request_counts": {
+        "total": 1,
+        "completed": 1,
+        "failed": 0
+      },
+      "accuracy_all_cases": 1.0,
+      "estimated_scored_cost_usd": 7.5e-05
+    },
+    "gpt-6.2-astra": {
+      "status": "completed",
+      "request_counts": {
+        "total": 1,
+        "completed": 1,
+        "failed": 0
+      },
+      "accuracy_all_cases": 1.0,
+      "estimated_scored_cost_usd": 0.0003
+    }
+  },
+  "storyboard": {
+    "images_generated": 1,
+    "reference_edits": 1,
+    "shots": 2
+  }
+}

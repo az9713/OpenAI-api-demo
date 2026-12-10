@@ -1,0 +1,218 @@
+[
+  {
+    "temperature": 4.0,
+    "soft_weight": 0.4,
+    "mean_accuracy": 78.0,
+    "runs": 1
+  },
+  {
+    "temperature": 4.0,
+    "soft_weight": 0.3,
+    "mean_accuracy": 77.2,
+    "runs": 1
+  },
+  {
+    "temperature": 4.0,
+    "soft_weight": 0.5,
+    "mean_accuracy": 77.2,
+    "runs": 1
+  },
+  {
+    "temperature": 2.0,
+    "soft_weight": 0.4,
+    "mean_accuracy": 76.8,
+    "runs": 1
+  },
+  {
+    "temperature": 4.0,
+    "soft_weight": 0.2,
+    "mean_accuracy": 76.4,
+    "runs": 1
+  },
+  {
+    "temperature": 4.0,
+    "soft_weight": 0.6,
+    "mean_accuracy": 76.4,
+    "runs": 1
+  },
+  {
+    "temperature": 1.0,
+    "soft_weight": 0.4,
+    "mean_accuracy": 76.2,
+    "runs": 1
+  },
+  {
+    "temperature": 2.0,
+    "soft_weight": 0.3,
+    "mean_accuracy": 76.0,
+    "runs": 1
+  },
+  {
+    "temperature": 2.0,
+    "soft_weight": 0.5,
+    "mean_accuracy": 76.0,
+    "runs": 1
+  },
+  {
+    "temperature": 4.0,
+    "soft_weight": 0.1,
+    "mean_accuracy": 75.6,
+    "runs": 1
+  },
+  {
+    "temperature": 4.0,
+    "soft_weight": 0.7,
+    "mean_accuracy": 75.6,
+    "runs": 1
+  },
+  {
+    "temperature": 8.0,
+    "soft_weight": 0.4,
+    "mean_accuracy": 75.6,
+    "runs": 1
+  },
+  {
+    "temperature": 1.0,
+    "soft_weight": 0.3,
+    "mean_accuracy": 75.4,
+    "runs": 1
+  },
+  {
+    "temperature": 1.0,
+    "soft_weight": 0.5,
+    "mean_accuracy": 75.4,
+    "runs": 1
+  },
+  {
+    "temperature": 2.0,
+    "soft_weight": 0.2,
+    "mean_accuracy": 75.2,
+    "runs": 1
+  },
+  {
+    "temperature": 2.0,
+    "soft_weight": 0.6,
+    "mean_accuracy": 75.2,
+    "runs": 1
+  },
+  {
+    "temperature": 4.0,
+    "soft_weight": 0.8,
+    "mean_accuracy": 74.8,
+    "runs": 1
+  },
+  {
+    "temperature": 8.0,
+    "soft_weight": 0.3,
+    "mean_accuracy": 74.8,
+    "runs": 1
+  },
+  {
+    "temperature": 8.0,
+    "soft_weight": 0.5,
+    "mean_accuracy": 74.8,
+    "runs": 1
+  },
+  {
+    "temperature": 1.0,
+    "soft_weight": 0.2,
+    "mean_accuracy": 74.6,
+    "runs": 1
+  },
+  {
+    "temperature": 1.0,
+    "soft_weight": 0.6,
+    "mean_accuracy": 74.6,
+    "runs": 1
+  },
+  {
+    "temperature": 2.0,
+    "soft_weight": 0.1,
+    "mean_accuracy": 74.4,
+    "runs": 1
+  },
+  {
+    "temperature": 2.0,
+    "soft_weight": 0.7,
+    "mean_accuracy": 74.4,
+    "runs": 1
+  },
+  {
+    "temperature": 4.0,
+    "soft_weight": 0.9,
+    "mean_accuracy": 74.0,
+    "runs": 1
+  },
+  {
+    "temperature": 8.0,
+    "soft_weight": 0.2,
+    "mean_accuracy": 74.0,
+    "runs": 1
+  },
+  {
+    "temperature": 8.0,
+    "soft_weight": 0.6,
+    "mean_accuracy": 74.0,
+    "runs": 1
+  },
+  {
+    "temperature": 1.0,
+    "soft_weight": 0.1,
+    "mean_accuracy": 73.8,
+    "runs": 1
+  },
+  {
+    "temperature": 1.0,
+    "soft_weight": 0.7,
+    "mean_accuracy": 73.8,
+    "runs": 1
+  },
+  {
+    "temperature": 2.0,
+    "soft_weight": 0.8,
+    "mean_accuracy": 73.6,
+    "runs": 1
+  },
+  {
+    "temperature": 8.0,
+    "soft_weight": 0.1,
+    "mean_accuracy": 73.2,
+    "runs": 1
+  },
+  {
+    "temperature": 8.0,
+    "soft_weight": 0.7,
+    "mean_accuracy": 73.2,
+    "runs": 1
+  },
+  {
+    "temperature": 1.0,
+    "soft_weight": 0.8,
+    "mean_accuracy": 73.0,
+    "runs": 1
+  },
+  {
+    "temperature": 2.0,
+    "soft_weight": 0.9,
+    "mean_accuracy": 72.8,
+    "runs": 1
+  },
+  {
+    "temperature": 8.0,
+    "soft_weight": 0.8,
+    "mean_accuracy": 72.4,
+    "runs": 1
+  },
+  {
+    "temperature": 1.0,
+    "soft_weight": 0.9,
+    "mean_accuracy": 72.2,
+    "runs": 1
+  },
+  {
+    "temperature": 8.0,
+    "soft_weight": 0.9,
+    "mean_accuracy": 71.6,
+    "runs": 1
+  }
+]

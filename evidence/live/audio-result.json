@@ -1,0 +1,18 @@
+{
+  "transcript": [
+    {
+      "id": 1,
+      "start_seconds": 0,
+      "text": "This synthetic Windows recording is for an API check. The lesson compares how two clocks measure time in special relativity."
+    }
+  ],
+  "chapters": [
+    {
+      "segment": 1,
+      "title": "00:00 — Two Clocks in Special Relativity",
+      "summary": "The recording introduces a lesson comparing how two clocks measure time in special relativity.",
+      "start_seconds": 0
+    }
+  ],
+  "narration": "This synthetic Windows recording is an API check. The lesson compares how two clocks measure time in special relativity."
+}

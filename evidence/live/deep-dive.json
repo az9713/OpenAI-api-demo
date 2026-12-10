@@ -1,0 +1,29 @@
+{
+  "title": "Comparing Plain-Text and Anchored Extraction",
+  "sections": [
+    {
+      "title": "Compare two methods",
+      "takeaway": "In this synthetic lab, the first method reads the report and outputs plain text. The second method attaches a transcript anchor to each takeaway.",
+      "evidence_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "title": "Use anchors to verify claims",
+      "takeaway": "Transcript anchors let reviewers check each takeaway against the original claim.",
+      "evidence_ids": [
+        3,
+        4
+      ]
+    },
+    {
+      "title": "Measure review time and claim support",
+      "takeaway": "For each method, record how long the review takes and what fraction of claims are supported.",
+      "evidence_ids": [
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "case_id": "scene-01",
+      "expected": "intact",
+      "active": {
+        "evidence": "The three visible faces meet along continuous edges. The image shows no opening or separated piece.",
+        "label": "indeterminate",
+        "uncertainty": "The additional renders were unavailable for inspection. The opposite faces and underside need to be visible to verify that the object is closed."
+      },
+      "active_views": [
+        "front",
+        "rear",
+        "side"
+      ]
+    }
+  ],
+  "accuracy": {
+    "active": 0.0
+  }
+}

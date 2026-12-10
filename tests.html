@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ten practical OpenAI API demos with request examples, test assertions, and redacted live results.">
+<title>OpenAI API Demo · Tests and results</title>
+<style>
+  :root { color-scheme: dark; --bg:#111714; --panel:#18211d; --ink:#eef4eb; --muted:#afc1b6; --line:#35483d; --accent:#b7e5af; --amber:#f4cb86; }
+  * { box-sizing:border-box; }
+  html { scroll-padding-top:1rem; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 system-ui,sans-serif; }
+  a { color:var(--accent); text-underline-offset:.2em; }
+  a:focus-visible, summary:focus-visible { outline:2px solid var(--amber); outline-offset:4px; }
+  code, pre { font-family:ui-monospace,Consolas,monospace; font-size:.89rem; }
+  h1,h2,h3,p { margin-top:0; }
+  h1 { font:600 clamp(3rem,8vw,6.6rem)/.99 Georgia,serif; letter-spacing:-.045em; max-width:13ch; margin-bottom:1.25rem; }
+  h2 { font:600 clamp(1.65rem,4vw,2.65rem)/1.15 Georgia,serif; margin-bottom:.8rem; }
+  h3 { font-size:1rem; margin-bottom:.35rem; }
+  .hero { padding:clamp(2rem,5vw,5rem) 0 2rem; border-bottom:1px solid var(--line); background:radial-gradient(ellipse at 100% 0,#26392f,transparent 65%); }
+  .wrap { width:min(100% - 2rem,76rem); margin-inline:auto; }
+  .hero p { max-width:55ch; color:var(--muted); }
+  .links { display:flex; flex-wrap:wrap; gap:.55rem 1.2rem; margin-bottom:1.8rem; }
+  .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin:1.5rem 0 0; }
+  .stats div { background:var(--panel); padding:1rem; }
+  .stats dt { color:var(--muted); font-size:.88rem; }
+  .stats dd { margin:0; font-size:1.65rem; font-weight:680; }
+  .layout { display:grid; grid-template-columns:13.5rem minmax(0,1fr); align-items:start; gap:clamp(1.5rem,4vw,3.5rem); padding-block:2.5rem; }
+  main { min-width:0; }
+  nav { position:sticky; top:1rem; display:grid; gap:.2rem; font-size:.9rem; }
+  nav a { text-decoration:none; padding:.28rem 0; }
+  nav a:is(:focus,:hover) { text-decoration:underline; }
+  article, section.block { padding:1.35rem 0 2rem; margin-bottom:.9rem; border-bottom:1px solid var(--line); }
+  section.block:first-child { padding-top:0; }
+  article p, .block p { max-width:75ch; }
+  .result { background:var(--panel); border-left:3px solid var(--accent); padding:.65rem .9rem; }
+  .result.warn { border-color:var(--amber); }
+  .warn strong { color:var(--amber); }
+  .detail { color:var(--muted); }
+  pre { overflow:auto; color:#dbeadf; border:1px solid var(--line); background:#0b110e; padding:1rem; border-radius:.5rem; line-height:1.55; tab-size:4; }
+  details { border:1px solid var(--line); border-radius:.5rem; margin:.95rem 0; background:var(--panel); }
+  details summary { cursor:pointer; padding:.65rem .9rem; font-weight:600; }
+  details pre { margin:0; border:0; border-top:1px solid var(--line); border-radius:0 0 .5rem .5rem; }
+  .assets { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.75rem; margin:1rem 0; }
+  figure { margin:0; }
+  figure img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:.45rem; }
+  figcaption, caption { color:var(--muted); font-size:.86rem; text-align:left; margin-top:.4rem; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th,td { border-bottom:1px solid var(--line); text-align:left; padding:.5rem; vertical-align:top; }
+  th { color:var(--accent); }
+  td code { overflow-wrap:anywhere; }
+  audio { width:min(100%,29rem); margin:.3rem 0 .75rem; }
+  .skip { position:absolute; left:.5rem; top:-5rem; background:var(--bg); padding:.5rem; }
+  .skip:focus { top:.5rem; }
+  @media(max-width:760px) {
+    .layout { grid-template-columns:minmax(0,1fr); }
+    nav { position:static; display:flex; flex-wrap:wrap; gap:.25rem .85rem; }
+    nav h2 { flex-basis:100%; }
+    .stats div { padding:.6rem; }
+  }
+  @media print {
+    :root { color-scheme:light; --bg:white; --panel:white; --ink:black; --muted:#444; --line:#bbb; --accent:#245831; --amber:#72500b; }
+    .hero,pre { color:black; background:white; } .layout { display:block; } nav { display:none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to tests</a>
+<header class="hero">
+  <div class="wrap">
+    <div class="links"><a href="https://github.com/az9713/OpenAI-api-demo">GitHub repository</a><a href="evidence/live/results.json">Live results JSON</a><a href="evidence/unit-tests.txt">Local test log</a></div>
+    <h1>OpenAI API tests in practice</h1>
+    <p>Follow the request, the code that handles its result, and the evidence that came back. The ten workflows cover text, search, agents, vision, audio, images, and asynchronous jobs.</p>
+    <dl class="stats">
+      <div><dt>Live workflows exercised</dt><dd>10</dd></div>
+      <div><dt>Local tests passed</dt><dd>13</dd></div>
+      <div><dt>Vision labels correct</dt><dd>0 / 1</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav aria-label="Sections">
+    <h2>Test index</h2>
+    <a href="#run">Run the tests</a>
+    <a href="#deep-dive">1. Structured text</a>
+    <a href="#archive">2. Archive retrieval</a>
+    <a href="#evidence">3. Web evidence agent</a>
+    <a href="#audio">4. Transcription and speech</a>
+    <a href="#vision">5. Active vision</a>
+    <a href="#analyst">6. Code Interpreter</a>
+    <a href="#storyboard">7. Image generation and edits</a>
+    <a href="#voice">8. Live voice tutor</a>
+    <a href="#maintain">9. Hosted agent</a>
+    <a href="#batch">10. Batch evaluation</a>
+    <a href="#local-tests">All 13 local tests</a>
+  </nav>
+
+  <main id="main">
+    <section id="run" class="block">
+      <h2>Run the checks</h2>
+      <p>From the checkout, install the Python dependencies and run the local suite. Its HTTP transport returns fixtures, so the tests can exercise errors and retries without sending requests to OpenAI.</p>
+      <pre><code>python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v</code></pre>
+      <p>For a live run, set <code>OPENAI_API_KEY</code> in the local <code>.env</code> and use the Windows runner. <code>doctor</code> checks connectivity and model listing. <code>smoke</code> sends billable requests, records outputs under <code>lab-output/</code>, and prints the Batch collection command. The voice check needs a browser microphone.</p>
+      <pre><code>python windows_checks.py doctor
+python windows_checks.py smoke
+python windows_checks.py voice</code></pre>
+      <p class="detail">Python excerpts below use the repository’s <code>api</code> wrapper and the surrounding fixtures. It adds the authorization header to <code>https://api.openai.com/v1</code>. Open the source links for complete examples, including cleanup, validation, and polling. <a href="openai_api_lab/api.py">HTTP wrapper</a> · <a href="evidence/live-windows-smoke.md">Live run and fixes</a></p>
+    </section>
+
+    <article id="deep-dive">
+      <h2>1. Turn a transcript into structured text</h2>
+      <p>Each transcript block has an ID and timestamp. The model returns a title, takeaways, and their evidence IDs. Python checks the IDs against the input and renders timestamped HTML. The local tests check the source link, HTML escaping, and rejection of invalid IDs and out-of-order timestamps.</p>
+      <details open><summary>Python · Responses with a JSON Schema</summary><pre><code>response = api.json("POST", "/responses", json={
+    "model": "gpt-6.2-sol",
+    "input": messages,  # Instructions and numbered transcript blocks
+    "text": {"format": {
+        "type": "json_schema", "name": "lab_result",
+        "strict": True, "schema": DEEP_DIVE,
+    }},
+    "max_output_tokens": 3500, "store": False,
+})
+result = json.loads(output_text(response))
+html = render_deep_dive(result, blocks, source_url)</code></pre></details>
+      <p class="result"><strong>Live result.</strong> Three takeaways had evidence IDs. <a href="evidence/live/deep-dive.json">Structured result</a></p>
+      <a href="openai_api_lab/text_labs.py#L72">Workflow source</a> · <a href="tests/test_lab.py#L65">Two local tests</a>
+    </article>
+
+    <article id="archive">
+      <h2>2. Search an archive two ways</h2>
+      <p>The embeddings path converts text chunks and the query to vectors and ranks the results locally. The hosted path uploads the same corpus to a vector store and lets Responses perform File Search. The local test uses mocked results to check both paths and confirms the vector store and uploaded file are cleaned up.</p>
+      <details><summary>Python · Embeddings, Vector Stores, and File Search</summary><pre><code>vectors = api.json("POST", "/embeddings", json={
+    "model": "text-embedding-3-small", "input": chunks,
+})
+store = api.json("POST", "/vector_stores", json={"name": "archive"})
+file_id = api.file(document, "assistants")
+api.json("POST", f"/vector_stores/{store['id']}/file_batches",
+         json={"file_ids": [file_id]})
+# Wait for ingestion to complete before searching.
+response = api.response(
+    question,
+    tools=[{"type": "file_search", "vector_store_ids": [store["id"]],
+            "max_num_results": 5}],
+    include=["file_search_call.results"],
+)</code></pre></details>
+      <p class="result"><strong>Live result.</strong> Both methods found the expected document in the top five for the one smoke question. <a href="evidence/live/results.json">Recall counts</a></p>
+      <a href="openai_api_lab/text_labs.py#L130">Workflow source</a> · <a href="tests/test_lab.py#L80">Local test</a>
+    </article>
+
+    <article id="evidence">
+      <h2>3. Give an agent a web evidence tool</h2>
+      <p>The agent asks the app to run a search. The app calls Responses with the built-in web search tool, returns the answer and citations to the waiting agent turn, then checks the final URLs against the search results. The local test deliberately includes a final URL the tool never returned.</p>
+      <details><summary>Python · Web Search and an Agents tool result</summary><pre><code>response = api.response(
+    claim, tools=[{"type": "web_search", "search_context_size": "low"}],
+    tool_choice={"type": "web_search"}, max_tool_calls=2,
+    include=["web_search_call.action.sources"],
+)
+agent.event([{
+    "type": "agent.session.input.tool_result",
+    "turn_id": action["turn_id"], "call_id": action["call_id"],
+    "success": True,
+    "output": json.dumps({"analysis": output_text(response),
+                          "citations": annotations(response)}),
+}])</code></pre></details>
+      <p class="result"><strong>Live result.</strong> The agent verified a Batch documentation claim using two tool searches and cited four URLs. All four correlated with search results. <a href="evidence/live/results.json">Search and citation counts</a></p>
+      <p class="detail">URL correlation checks provenance. A separate reading of the cited pages is needed to verify that they support the claim.</p>
+      <a href="openai_api_lab/agents.py#L168">Workflow source</a> · <a href="tests/test_lab.py#L141">Local test</a>
+    </article>
+
+    <article id="audio">
+      <h2>4. Transcribe audio and synthesize speech</h2>
+      <p>The app splits a recording into timestamped WAV chunks, transcribes them, and uses Responses to produce chapters and a narration. It sends the narration to Speech and saves the returned bytes as an MP3. The local suite tests chunk boundaries with FFmpeg and exercises the PCM fallback and full mocked pipeline with FFmpeg disabled.</p>
+      <details><summary>Python · Transcriptions, Responses, and Speech</summary><pre><code>with chunk_path.open("rb") as wav:
+    transcript = api.json(
+        "POST", "/audio/transcriptions",
+        data={"model": "gpt-transcribe", "response_format": "json"},
+        files={"file": (chunk_path.name, wav, "audio/wav")},
+    )
+chapter_result = api.response(chapter_prompt, schema=CHAPTERS)
+narration = json.loads(output_text(chapter_result))["narration"]
+audio = api.request("POST", "/audio/speech", json={
+    "model": "gpt-4o-mini-tts", "voice": "coral",
+    "response_format": "mp3", "input": narration,
+})
+Path("spoken-brief.mp3").write_bytes(audio.content)</code></pre></details>
+      <p class="result"><strong>Live result.</strong> One transcript segment, one chapter, and a decodable 155,520-byte MP3. The input and output speech were synthetic. <a href="evidence/live/audio-result.json">Transcript and chapter</a> · <a href="evidence/live/spoken-brief.mp3">MP3</a></p>
+      <audio controls preload="none" src="evidence/live/spoken-brief.mp3">Download the MP3 using the link above.</audio>
+      <p><a href="openai_api_lab/media_labs.py#L63">Workflow source</a> · <a href="tests/test_lab.py#L153">Two local tests</a></p>
+    </article>
+
+    <article id="vision">
+      <h2>5. Let an agent request another view</h2>
+      <p>The first render arrives as <code>input_image</code>. The agent can call <code>render_view</code> up to twice. The host renders the selected camera and returns the new image to the agent. The local test verifies that a tool result contains a data URL and that the scorer compares the label against the fixture.</p>
+      <details><summary>Python · Image input plus a render tool</summary><pre><code>first = message([text_item(judge_prompt(case)), image_input(front)])
+tool = function("render_view", "Render an unseen view",
+                view={"type": "string", "enum": ["rear", "top", "side"]})
+
+def render_view(arguments):
+    camera = arguments["view"]
+    rendered = render(case, camera, output_folder / f"{camera}.png")
+    return [text_item(f"Camera: {camera}"), image_input(rendered)]
+
+with AgentSession(api, case["id"], instructions, first,
+                  tools=[tool], schema=VISION_RESULT) as agent:
+    result = json.loads(agent.result({"render_view": render_view}))</code></pre></details>
+      <p class="result warn"><strong>Live result · label miss.</strong> The tool loop saved rear and side renders after the initial front view. The fixture was <code>intact</code> and the agent returned <code>indeterminate</code>, scoring 0/1. Its output reported that it could not inspect the additional renders. <a href="evidence/live/vision-report.json">Vision report</a></p>
+      <div class="assets">
+        <figure><img loading="lazy" src="evidence/live/vision-front.png" alt="Front render of the synthetic block"><figcaption>Initial front view</figcaption></figure>
+        <figure><img loading="lazy" src="evidence/live/vision-rear.png" alt="Rear render of the synthetic block"><figcaption>Requested rear view</figcaption></figure>
+        <figure><img loading="lazy" src="evidence/live/vision-side.png" alt="Side render of the synthetic block"><figcaption>Requested side view</figcaption></figure>
+      </div>
+      <a href="openai_api_lab/vision.py#L98">Workflow source</a> · <a href="tests/test_lab.py#L182">Local test</a>
+    </article>
+
+    <article id="analyst">
+      <h2>6. Run analysis with Code Interpreter</h2>
+      <p>The app uploads an experiment CSV and analysis script, asks Responses to run the script in a container, then downloads the cited files. It runs the same script locally and checks that the rankings match. The local test supplies mock container citations and compares exact data.</p>
+      <details><summary>Python · Files, Code Interpreter, and artifact download</summary><pre><code>uploads = [api.file(path, "user_data") for path in (script, csv_file)]
+result = api.response(
+    "Run the uploaded script on the CSV. Return the ranking and heatmap files.",
+    tools=[{"type": "code_interpreter",
+            "container": {"type": "auto", "file_ids": uploads}}],
+    tool_choice={"type": "code_interpreter"}, max_tool_calls=3,
+)
+for note in annotations(result):
+    if note["type"] == "container_file_citation":
+        route = f"/containers/{note['container_id']}/files/{note['file_id']}/content"
+        artifact = api.request("GET", route).content</code></pre></details>
+      <p class="result"><strong>Live result.</strong> All 36 ranking rows matched the local run. The best synthetic result was 78% at temperature 4 and soft-label weight 0.4. <a href="evidence/live/analyst-ranking.json">Ranking JSON</a></p>
+      <figure><img loading="lazy" src="evidence/live/analyst-heatmap.png" alt="Accuracy heatmap plotted against temperature and soft-label weight"><figcaption>Heatmap downloaded from the hosted container.</figcaption></figure>
+      <p><a href="openai_api_lab/experiments.py#L10">Workflow source</a> · <a href="evidence/local-analysis/grid_analysis.py">Plotting script</a> · <a href="tests/test_lab.py#L198">Local test</a></p>
+    </article>
+
+    <article id="storyboard">
+      <h2>7. Generate an image and edit it with a reference</h2>
+      <p>The first image comes from the generation endpoint. The second request sends the first PNG as a multipart reference with a new shot prompt. The local test checks that the app uses the edit endpoint for the second shot and writes a gallery that links to the output images.</p>
+      <details><summary>Python · Images generation and edits</summary><pre><code>settings = {"model": "gpt-image-2.6-flare", "size": "1024x1024",
+            "quality": "low", "n": 1}
+first = api.json("POST", "/images/generations",
+                 json={**settings, "prompt": wide_shot_prompt})
+shot_path.write_bytes(base64.b64decode(first["data"][0]["b64_json"]))
+with shot_path.open("rb") as reference:
+    second = api.json("POST", "/images/edits",
+                      data={**settings, "n": "1", "prompt": next_shot_prompt},
+                      files=[("image[]", (shot_path.name, reference))])</code></pre></details>
+      <p class="result"><strong>Live result.</strong> One generation and one reference edit returned two shots. The previews show the resulting compositions.</p>
+      <div class="assets">
+        <figure><img loading="lazy" src="evidence/live/storyboard-1.webp" alt="Generated wide shot of a fox near a stump"><figcaption>Generated first shot</figcaption></figure>
+        <figure><img loading="lazy" src="evidence/live/storyboard-2.webp" alt="Reference-edited shot of the fox near moss"><figcaption>Second shot using the first as a reference</figcaption></figure>
+      </div>
+      <a href="openai_api_lab/media_labs.py#L97">Workflow source</a> · <a href="tests/test_lab.py#L220">Local test</a>
+    </article>
+
+    <article id="voice">
+      <h2>8. Teach relativity with live voice</h2>
+      <p>The browser creates a WebRTC offer. The server starts a Live session with that offer and returns the SDP answer. When the model delegates the calculation, the server calls Responses to extract the speed and SymPy computes the result. The browser sends the result back to the tutor over the data channel. The local test exercises lesson startup, calculation, and hangup with mock responses.</p>
+      <details><summary>Python · Create a Live session from a WebRTC offer</summary><pre><code>data = api.json("POST", "/live/sessions", json={
+    "session": {
+        "model": "gpt-live-1.1", "instructions": INSTRUCTIONS,
+        "audio": {"output": {"voice": "marin"}},
+        "delegation": {"type": "client"},
+    },
+    "transport": {"type": "webrtc", "sdp": sdp_offer},
+})
+sdp_answer = data["transport"]["sdp"]
+# Send sdp_answer to the browser to establish the connection.</code></pre></details>
+      <details><summary>JavaScript · Return a delegated result over WebRTC</summary><pre><code>lesson.channel.send(JSON.stringify({
+  type: "session.commentary.append",
+  event_id: crypto.randomUUID(),
+  delegation_id: id,
+  content: "For beta = 4/5, gamma is 5/3, approximately 1.66666667.",
+}));</code></pre></details>
+      <p class="result"><strong>Live result.</strong> The microphone session connected. The browser log recorded the delegated result <var>γ</var> = 5/3 at 0.8<em>c</em>, and the screenshot shows the tutor’s reply. <a href="evidence/live/voice-session-scrubbed.json">Scrubbed session log</a></p>
+      <figure><img loading="lazy" src="evidence/live/voice-tutor-scrubbed.png" alt="Connected time-dilation tutor with transcript giving the Lorentz factor as 5 thirds"><figcaption>Live tutor screenshot with browser chrome removed.</figcaption></figure>
+      <p><a href="openai_api_lab/tutor.py#L65">Server source</a> · <a href="openai_api_lab/tutor_static/tutor.js">Browser source</a> · <a href="tests/test_lab.py#L229">Local test</a></p>
+    </article>
+
+    <article id="maintain">
+      <h2>9. Use a hosted agent to propose a patch</h2>
+      <p>The host gives the agent a small fixture containing broken HTML links. It retrieves the generated index and validation file, checks the link set locally, and builds a patch. It sends a review prompt to the same session. The local test checks the patch, duplicate links, and the follow-up lifecycle.</p>
+      <details><summary>Python · Hosted Agents session, artifacts, and follow-up</summary><pre><code>with AgentSession(api, "repository", instructions, prompt,
+                  hosted=True, files=fixture_files) as agent:
+    agent.result()  # Poll the initial turn to completion.
+    outputs = agent.artifacts({"index.html", "validation.txt"}, target)
+    after = outputs["index.html"].read_text(encoding="utf-8")
+    validate_repo_index(after, expected_links)
+    review = agent.followup([text_item("Review the validated patch.")])
+    # Follow-up uses POST /agents/sessions/{session_id}/events.</code></pre></details>
+      <p class="result"><strong>Live result.</strong> Three links were corrected and validated. The same session returned a follow-up review. <a href="evidence/live/repository-index.patch">Generated patch</a></p>
+      <a href="openai_api_lab/agents.py#L218">Workflow source</a> · <a href="tests/test_lab.py#L250">Local test</a>
+    </article>
+
+    <article id="batch">
+      <h2>10. Queue and score a Batch evaluation</h2>
+      <p>Write one request per JSONL line with a stable <code>custom_id</code>. Upload the file with Batch purpose, submit the job, and save its ID. The collector polls and downloads output, matches rows by ID, and scores normalized exact matches. The local test covers completed and in-progress jobs, duplicate rows, and the cost estimate.</p>
+      <details><summary>Python · Submit a Responses request through Batch</summary><pre><code>request = {
+    "custom_id": "case-01", "method": "POST", "url": "/v1/responses",
+    "body": {"model": model, "input": prompt, "store": False},
+}
+jsonl_path.write_text(json.dumps(request) + "\n", encoding="utf-8")
+file_id = api.file(jsonl_path, "batch")
+job = api.json("POST", "/batches", json={
+    "input_file_id": file_id, "endpoint": "/v1/responses",
+    "completion_window": "24h",
+})
+status = api.json("GET", f"/batches/{job['id']}")
+if status["status"] == "completed":
+    rows = api.request("GET", f"/files/{status['output_file_id']}/content").text</code></pre></details>
+      <p class="result"><strong>Live result.</strong> Both Batch jobs completed. GPT‑6.2 Sol and GPT‑6.2 Astra each passed the same single fixture. <a href="evidence/live/results.json">Batch counts and estimate</a></p>
+      <a href="openai_api_lab/experiments.py#L82">Workflow source</a> · <a href="tests/test_lab.py#L267">Local test</a>
+    </article>
+
+    <section id="local-tests" class="block">
+      <h2>All 13 local tests</h2>
+      <p>These assertions run with mocks or local fixtures. The live run separately checks whether the API accepts the actual requests and what the model returns. <a href="evidence/unit-tests.txt">Full test output</a></p>
+      <div class="table-wrap">
+      <table>
+        <caption>Local test assertions and API boundaries</caption>
+        <thead><tr><th scope="col">Test</th><th scope="col">What it asserts</th><th scope="col">API boundary</th></tr></thead>
+        <tbody>
+          <tr><td><a href="tests/test_lab.py#L65"><code>test_01_deep_dive_renders_source_link</code></a></td><td>Timed source links and HTML escaping work.</td><td>Responses, mocked</td></tr>
+          <tr><td><a href="tests/test_lab.py#L73"><code>test_01_rejects_invalid_evidence</code></a></td><td>Unknown evidence IDs and unsorted timestamps are rejected.</td><td>Local validation</td></tr>
+          <tr><td><a href="tests/test_lab.py#L80"><code>test_02_archive_runs_both_paths_and_cleans_up</code></a></td><td>Both retrieval paths score the fixture and remove temporary remote resources.</td><td>Embeddings, Files, Vector Stores, Responses, mocked</td></tr>
+          <tr><td><a href="tests/test_lab.py#L141"><code>test_03_evidence_with_agent_tool_and_citation_validation</code></a></td><td>The tool response is accepted and an unfamiliar URL is flagged.</td><td>Agents and Responses Web Search, mocked</td></tr>
+          <tr><td><a href="tests/test_lab.py#L154"><code>test_04_audio_ffmpeg_chunk_boundaries</code></a></td><td>A known fixture splits at the expected offsets through FFmpeg.</td><td>Local media preprocessing</td></tr>
+          <tr><td><a href="tests/test_lab.py#L159"><code>test_04_pcm_audio_without_ffmpeg</code></a></td><td>PCM WAV works without FFmpeg and the pipeline writes chapters and an MP3.</td><td>Audio and Responses, mocked</td></tr>
+          <tr><td><a href="tests/test_lab.py#L182"><code>test_05_vision_uses_render_tool_and_scores</code></a></td><td>The agent tool result includes an image data URL and the scorer compares labels.</td><td>Agents and Responses vision, mocked</td></tr>
+          <tr><td><a href="tests/test_lab.py#L198"><code>test_06_remote_grid_ranking_matches_local</code></a></td><td>Downloads from mocked citations match the local ranking and yield a readable heatmap.</td><td>Files, Responses, container files, mocked</td></tr>
+          <tr><td><a href="tests/test_lab.py#L220"><code>test_07_storyboard_uses_reference_edit_after_first_shot</code></a></td><td>The second shot uses an edit after generation and the gallery references it.</td><td>Images, mocked</td></tr>
+          <tr><td><a href="tests/test_lab.py#L229"><code>test_08_voice_session_and_symbolic_delegation</code></a></td><td>A guarded session accepts the offer, solves the calculation, and hangs up.</td><td>Live and Responses, mocked</td></tr>
+          <tr><td><a href="tests/test_lab.py#L250"><code>test_09_repository_verifies_downloaded_patch_and_followup</code></a></td><td>The patch has the expected links, duplicate links fail, and follow-up succeeds.</td><td>Agents sessions, events, and artifacts, mocked</td></tr>
+          <tr><td><a href="tests/test_lab.py#L267"><code>test_10_batch_submit_collect_and_price</code></a></td><td>Submission, collection, pending jobs, duplicate-row protection, and pricing behave as expected.</td><td>Batch and Files, mocked</td></tr>
+          <tr><td><a href="tests/test_windows_checks.py#L12"><code>test_smoke_records_failure_and_continues_through_batch</code></a></td><td>The runner records one failed step and still executes the remaining steps.</td><td>Local orchestration</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+    <section class="block" aria-labelledby="references">
+      <h2 id="references">Evidence and API references</h2>
+      <p><a href="evidence/README.md">Evidence index</a> · <a href="evidence/live/results.json">Redacted live results</a> · <a href="VERIFICATION.md">Verification summary</a></p>
+      <p><a href="https://developers.openai.com/api/docs/guides/structured-outputs">Structured Outputs</a> · <a href="https://developers.openai.com/api/docs/guides/tools">Responses tools</a> · <a href="https://developers.openai.com/api/docs/guides/agents-api/overview">Agents</a> · <a href="https://developers.openai.com/api/docs/guides/speech-to-text">Transcription</a> · <a href="https://developers.openai.com/api/docs/guides/image-generation">Images</a> · <a href="https://developers.openai.com/api/docs/guides/voice-webrtc?api=live">Live WebRTC</a> · <a href="https://developers.openai.com/api/docs/guides/batch">Batch</a></p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

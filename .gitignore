@@ -5,3 +5,9 @@ __pycache__/
 *.pyc
 lab-output/
 *.zip
+/time-dilation-session*.json
+/time-dilation-session*.jason
+/tutor.png
+/tutor-scrubbed.png
+/Time dilation*.html
+/Time dilation*_files/

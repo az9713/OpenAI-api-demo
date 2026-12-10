@@ -1,0 +1,12 @@
+--- a/index.html
++++ b/index.html
+@@ -1,6 +1,6 @@
+ <h1>Lab fixture</h1>
+ <ul>
+-<li><a href="draft-audio.html">Audio</a></li>
+-<li><a href="draft-models.html">Models</a></li>
+-<li><a href="draft-tools.html">Tools</a></li>
++<li><a href="audio.html">Audio</a></li>
++<li><a href="models.html">Models</a></li>
++<li><a href="tools.html">Tools</a></li>
+ </ul>

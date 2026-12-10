@@ -1,0 +1,743 @@
+[
+  {
+    "kind": "started",
+    "elapsed_ms": 0
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 4463,
+    "speaker": "You",
+    "delta": " Lorentz",
+    "audio_start_ms": 4000,
+    "audio_end_ms": 4200
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 4850,
+    "speaker": "You",
+    "delta": " factor",
+    "audio_start_ms": 4400,
+    "audio_end_ms": 4600
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 5267,
+    "speaker": "You",
+    "delta": " at",
+    "audio_start_ms": 4800,
+    "audio_end_ms": 5000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 5712,
+    "speaker": "You",
+    "delta": " point",
+    "audio_start_ms": 5200,
+    "audio_end_ms": 5400
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 5852,
+    "speaker": "You",
+    "delta": " eight",
+    "audio_start_ms": 5400,
+    "audio_end_ms": 5600
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 6466,
+    "speaker": "You",
+    "delta": " c",
+    "audio_start_ms": 6000,
+    "audio_end_ms": 6200
+  },
+  {
+    "kind": "delegation_started",
+    "elapsed_ms": 6788,
+    "id": "delegation-1"
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 6992,
+    "speaker": "Tutor",
+    "delta": " Sure",
+    "audio_start_ms": 6400,
+    "audio_end_ms": 6600
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 7171,
+    "speaker": "Tutor",
+    "delta": " —",
+    "audio_start_ms": 6600,
+    "audio_end_ms": 6800
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 7579,
+    "speaker": "Tutor",
+    "delta": " I’ll",
+    "audio_start_ms": 7000,
+    "audio_end_ms": 7200
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 7782,
+    "speaker": "Tutor",
+    "delta": " compute",
+    "audio_start_ms": 7200,
+    "audio_end_ms": 7400
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 7991,
+    "speaker": "Tutor",
+    "delta": " that",
+    "audio_start_ms": 7400,
+    "audio_end_ms": 7600
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 8157,
+    "speaker": "Tutor",
+    "delta": " gamma.",
+    "audio_start_ms": 7600,
+    "audio_end_ms": 7800
+  },
+  {
+    "kind": "delegation_result",
+    "elapsed_ms": 9074,
+    "id": "delegation-1",
+    "content": "For beta = 4/5, the Lorentz factor gamma is 5/3, approximately 1.66666667."
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 9585,
+    "speaker": "Tutor",
+    "delta": " At",
+    "audio_start_ms": 9000,
+    "audio_end_ms": 9200
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 9784,
+    "speaker": "Tutor",
+    "delta": " ",
+    "audio_start_ms": 9200,
+    "audio_end_ms": 9400
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 9998,
+    "speaker": "Tutor",
+    "delta": "0.",
+    "audio_start_ms": 9400,
+    "audio_end_ms": 9600
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 10163,
+    "speaker": "Tutor",
+    "delta": "8",
+    "audio_start_ms": 9600,
+    "audio_end_ms": 9800
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 10762,
+    "speaker": "Tutor",
+    "delta": " c,",
+    "audio_start_ms": 10200,
+    "audio_end_ms": 10400
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 11223,
+    "speaker": "Tutor",
+    "delta": " gamma",
+    "audio_start_ms": 10600,
+    "audio_end_ms": 10800
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 11870,
+    "speaker": "Tutor",
+    "delta": " is ",
+    "audio_start_ms": 11200,
+    "audio_end_ms": 11400
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 12002,
+    "speaker": "Tutor",
+    "delta": "5",
+    "audio_start_ms": 11400,
+    "audio_end_ms": 11600
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 12372,
+    "speaker": "Tutor",
+    "delta": " thirds",
+    "audio_start_ms": 11800,
+    "audio_end_ms": 12000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 12550,
+    "speaker": "Tutor",
+    "delta": ",",
+    "audio_start_ms": 12000,
+    "audio_end_ms": 12200
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 12961,
+    "speaker": "Tutor",
+    "delta": " about",
+    "audio_start_ms": 12400,
+    "audio_end_ms": 12600
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 13389,
+    "speaker": "Tutor",
+    "delta": " 1",
+    "audio_start_ms": 12800,
+    "audio_end_ms": 13000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 13603,
+    "speaker": "Tutor",
+    "delta": ".67",
+    "audio_start_ms": 13000,
+    "audio_end_ms": 13200
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 14411,
+    "speaker": "Tutor",
+    "delta": ".",
+    "audio_start_ms": 13800,
+    "audio_end_ms": 14000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 15974,
+    "speaker": "Tutor",
+    "delta": " What",
+    "audio_start_ms": 15400,
+    "audio_end_ms": 15600
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 16182,
+    "speaker": "Tutor",
+    "delta": " does",
+    "audio_start_ms": 15600,
+    "audio_end_ms": 15800
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 16363,
+    "speaker": "Tutor",
+    "delta": " gamma",
+    "audio_start_ms": 15800,
+    "audio_end_ms": 16000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 16784,
+    "speaker": "Tutor",
+    "delta": " tell",
+    "audio_start_ms": 16200,
+    "audio_end_ms": 16400
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 16983,
+    "speaker": "Tutor",
+    "delta": " you",
+    "audio_start_ms": 16400,
+    "audio_end_ms": 16600
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 17185,
+    "speaker": "Tutor",
+    "delta": " about",
+    "audio_start_ms": 16600,
+    "audio_end_ms": 16800
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 17361,
+    "speaker": "Tutor",
+    "delta": " time",
+    "audio_start_ms": 16800,
+    "audio_end_ms": 17000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 17758,
+    "speaker": "Tutor",
+    "delta": " compared",
+    "audio_start_ms": 17200,
+    "audio_end_ms": 17400
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 18181,
+    "speaker": "Tutor",
+    "delta": " to",
+    "audio_start_ms": 17600,
+    "audio_end_ms": 17800
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 18384,
+    "speaker": "Tutor",
+    "delta": " proper",
+    "audio_start_ms": 17800,
+    "audio_end_ms": 18000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 18583,
+    "speaker": "Tutor",
+    "delta": " time",
+    "audio_start_ms": 18000,
+    "audio_end_ms": 18200
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 18800,
+    "speaker": "Tutor",
+    "delta": "?",
+    "audio_start_ms": 18200,
+    "audio_end_ms": 18400
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 22085,
+    "speaker": "You",
+    "delta": " Can you",
+    "audio_start_ms": 21600,
+    "audio_end_ms": 21800
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 22297,
+    "speaker": "You",
+    "delta": " tell",
+    "audio_start_ms": 21800,
+    "audio_end_ms": 22000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 22444,
+    "speaker": "You",
+    "delta": " me",
+    "audio_start_ms": 22000,
+    "audio_end_ms": 22200
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 23191,
+    "speaker": "Tutor",
+    "delta": " Yeah",
+    "audio_start_ms": 22600,
+    "audio_end_ms": 22800
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 23350,
+    "speaker": "Tutor",
+    "delta": " —",
+    "audio_start_ms": 22800,
+    "audio_end_ms": 23000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 23784,
+    "speaker": "Tutor",
+    "delta": " gamma",
+    "audio_start_ms": 23200,
+    "audio_end_ms": 23400
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 24185,
+    "speaker": "Tutor",
+    "delta": " is",
+    "audio_start_ms": 23600,
+    "audio_end_ms": 23800
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 24380,
+    "speaker": "Tutor",
+    "delta": " the factor",
+    "audio_start_ms": 23800,
+    "audio_end_ms": 24000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 24786,
+    "speaker": "Tutor",
+    "delta": " that",
+    "audio_start_ms": 24200,
+    "audio_end_ms": 24400
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 24990,
+    "speaker": "Tutor",
+    "delta": " tells",
+    "audio_start_ms": 24400,
+    "audio_end_ms": 24600
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 25187,
+    "speaker": "Tutor",
+    "delta": " you",
+    "audio_start_ms": 24600,
+    "audio_end_ms": 24800
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 25408,
+    "speaker": "Tutor",
+    "delta": " how",
+    "audio_start_ms": 24800,
+    "audio_end_ms": 25000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 25588,
+    "speaker": "Tutor",
+    "delta": " much",
+    "audio_start_ms": 25000,
+    "audio_end_ms": 25200
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 25763,
+    "speaker": "Tutor",
+    "delta": " coordinate",
+    "audio_start_ms": 25200,
+    "audio_end_ms": 25400
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 26200,
+    "speaker": "Tutor",
+    "delta": " time",
+    "audio_start_ms": 25600,
+    "audio_end_ms": 25800
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 26379,
+    "speaker": "Tutor",
+    "delta": " stretches",
+    "audio_start_ms": 25800,
+    "audio_end_ms": 26000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 27180,
+    "speaker": "Tutor",
+    "delta": " compared",
+    "audio_start_ms": 26600,
+    "audio_end_ms": 26800
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 27784,
+    "speaker": "Tutor",
+    "delta": " to proper",
+    "audio_start_ms": 27200,
+    "audio_end_ms": 27400
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 28161,
+    "speaker": "Tutor",
+    "delta": " time",
+    "audio_start_ms": 27600,
+    "audio_end_ms": 27800
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 28575,
+    "speaker": "Tutor",
+    "delta": ".",
+    "audio_start_ms": 28000,
+    "audio_end_ms": 28200
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 29387,
+    "speaker": "Tutor",
+    "delta": " Proper",
+    "audio_start_ms": 28800,
+    "audio_end_ms": 29000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 29562,
+    "speaker": "Tutor",
+    "delta": " time",
+    "audio_start_ms": 29000,
+    "audio_end_ms": 29200
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 29996,
+    "speaker": "Tutor",
+    "delta": " is",
+    "audio_start_ms": 29400,
+    "audio_end_ms": 29600
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 30191,
+    "speaker": "Tutor",
+    "delta": " the",
+    "audio_start_ms": 29600,
+    "audio_end_ms": 29800
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 30409,
+    "speaker": "Tutor",
+    "delta": " time",
+    "audio_start_ms": 29800,
+    "audio_end_ms": 30000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 30570,
+    "speaker": "Tutor",
+    "delta": " measured",
+    "audio_start_ms": 30000,
+    "audio_end_ms": 30200
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 31010,
+    "speaker": "Tutor",
+    "delta": " by",
+    "audio_start_ms": 30400,
+    "audio_end_ms": 30600
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 31189,
+    "speaker": "Tutor",
+    "delta": " a",
+    "audio_start_ms": 30600,
+    "audio_end_ms": 30800
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 31357,
+    "speaker": "Tutor",
+    "delta": " clock",
+    "audio_start_ms": 30800,
+    "audio_end_ms": 31000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 31764,
+    "speaker": "Tutor",
+    "delta": " that",
+    "audio_start_ms": 31200,
+    "audio_end_ms": 31400
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 32004,
+    "speaker": "Tutor",
+    "delta": " moves",
+    "audio_start_ms": 31400,
+    "audio_end_ms": 31600
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 32376,
+    "speaker": "Tutor",
+    "delta": " along",
+    "audio_start_ms": 31800,
+    "audio_end_ms": 32000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 32594,
+    "speaker": "Tutor",
+    "delta": " with",
+    "audio_start_ms": 32000,
+    "audio_end_ms": 32200
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 32808,
+    "speaker": "Tutor",
+    "delta": " the",
+    "audio_start_ms": 32200,
+    "audio_end_ms": 32400
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 32971,
+    "speaker": "Tutor",
+    "delta": " object",
+    "audio_start_ms": 32400,
+    "audio_end_ms": 32600
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 33375,
+    "speaker": "Tutor",
+    "delta": " —",
+    "audio_start_ms": 32800,
+    "audio_end_ms": 33000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 33977,
+    "speaker": "Tutor",
+    "delta": " in its",
+    "audio_start_ms": 33400,
+    "audio_end_ms": 33600
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 34191,
+    "speaker": "Tutor",
+    "delta": " own",
+    "audio_start_ms": 33600,
+    "audio_end_ms": 33800
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 34388,
+    "speaker": "Tutor",
+    "delta": " rest",
+    "audio_start_ms": 33800,
+    "audio_end_ms": 34000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 34566,
+    "speaker": "Tutor",
+    "delta": " frame",
+    "audio_start_ms": 34000,
+    "audio_end_ms": 34200
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 34963,
+    "speaker": "Tutor",
+    "delta": ".",
+    "audio_start_ms": 34400,
+    "audio_end_ms": 34600
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 35579,
+    "speaker": "Tutor",
+    "delta": " So,",
+    "audio_start_ms": 35000,
+    "audio_end_ms": 35200
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 36196,
+    "speaker": "Tutor",
+    "delta": " which",
+    "audio_start_ms": 35600,
+    "audio_end_ms": 35800
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 36414,
+    "speaker": "Tutor",
+    "delta": " clock",
+    "audio_start_ms": 35800,
+    "audio_end_ms": 36000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 36817,
+    "speaker": "Tutor",
+    "delta": " are we",
+    "audio_start_ms": 36200,
+    "audio_end_ms": 36400
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 36965,
+    "speaker": "Tutor",
+    "delta": " calling",
+    "audio_start_ms": 36400,
+    "audio_end_ms": 36600
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 37447,
+    "speaker": "Tutor",
+    "delta": " the",
+    "audio_start_ms": 36800,
+    "audio_end_ms": 37000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 37619,
+    "speaker": "Tutor",
+    "delta": " proper",
+    "audio_start_ms": 37000,
+    "audio_end_ms": 37200
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 38030,
+    "speaker": "Tutor",
+    "delta": " one",
+    "audio_start_ms": 37400,
+    "audio_end_ms": 37600
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 38246,
+    "speaker": "Tutor",
+    "delta": " in this",
+    "audio_start_ms": 37600,
+    "audio_end_ms": 37800
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 38402,
+    "speaker": "Tutor",
+    "delta": " setup",
+    "audio_start_ms": 37800,
+    "audio_end_ms": 38000
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 38790,
+    "speaker": "Tutor",
+    "delta": "?",
+    "audio_start_ms": 38200,
+    "audio_end_ms": 38400
+  },
+  {
+    "kind": "transcript",
+    "elapsed_ms": 45722,
+    "speaker": "You",
+    "delta": "[Personal aside removed]"
+  }
+]

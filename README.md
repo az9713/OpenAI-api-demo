@@ -80,4 +80,4 @@ python -m openai_api_lab batch-collect lab-output/benchmark/jobs.json
 
 ## Tests and open issues
 
-See [VERIFICATION.md](VERIFICATION.md) for the verification status and [evidence/](evidence/) for recorded results and sample outputs. Public API contracts used here include [Responses](https://developers.openai.com/api/docs/guides/migrate-to-responses), [Agents](https://developers.openai.com/api/docs/guides/agents-api/overview), [GPT-Live WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=live), and [Batch](https://developers.openai.com/api/docs/guides/batch).
+Open [tests.html](tests.html) in a browser from your checkout for a walkthrough of all ten live workflows and thirteen local tests. The guide pairs annotated API calls with the observed results and links to the assertions in source. See [VERIFICATION.md](VERIFICATION.md) for the verification summary and [evidence/](evidence/) for scrubbed receipts and sample outputs.
