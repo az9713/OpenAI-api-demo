@@ -4,7 +4,7 @@ Ten runnable prototypes for exploring OpenAI APIs on a $100 credit budget. Proje
 
 ## Start here
 
-From the project directory in PowerShell, use Python 3.11 or later. FFmpeg is required for project 4. Install the declared dependencies in a project-specific environment if they are missing.
+From the project directory in PowerShell, use Python 3.11 or later. Project 4 accepts uncompressed PCM WAV directly and can use FFmpeg to convert other audio. Install the declared dependencies in a project-specific environment if they are missing.
 
 ```powershell
 python -m venv .venv
@@ -68,7 +68,7 @@ python -m openai_api_lab batch-collect lab-output/benchmark/jobs.json
 - **1 · Deep Dive.** Use lines such as `[00:32] The speaker introduces the method.` Optionally add `--source URL` to generate timestamp links. Confirm that each cited passage actually supports its takeaway. Invalid IDs and unsorted timestamps fail locally.
 - **2 · Archive.** Supply up to 25 flat HTML, Markdown, or text reports with distinct base names. The evaluation JSON is an array of `{"query":"…","expected":"file.txt"}` cases. Set `expected` to null for questions outside the corpus. `--mode local` uses OpenAI embeddings and local ranking. Full mode also runs hosted File Search and deletes its uploaded resources after use. Cleanup exceptions appear in `archive-cleanup.json`.
 - **3 · Evidence.** One claim per line, up to five per run. `--mode baseline` exercises Responses web search only. Review the search citations for primary-source support and inspect `uncorrelated_urls` for links the agent did not retrieve.
-- **4 · Audio.** Use recordings you can share with the API. Chapter timestamps correspond to 30-second input chunk boundaries. Test with two recordings, then listen for technical terms and boundary errors. The generated fixture tone is for decoding tests and contains no speech. Disclose synthetic narration if sharing the MP3.
+- **4 · Audio.** Use recordings you can share with the API. Chapter timestamps correspond to input chunk boundaries. Chunks are up to 30 seconds and can be shorter to fit the upload limit. The generated fixture tone is for decoding tests and contains no speech. The Windows smoke runner can produce a separate synthetic speech recording. Disclose synthetic narration if sharing the MP3.
 - **5 · Vision.** Use `--count 12` for the full procedural fixture. The geometry varies by case and angle. The material cases probe whether numeric roughness is identifiable without a calibrated lighting setup. The fixed policy uses front, rear, and top. The agent gets the front and at most two more renders. The resulting accuracy is a fixture-specific measurement.
 - **6 · Analyst.** The CSV must contain `temperature,soft_weight,accuracy`. Repeated cells are averaged, missing cells remain blank, and the original accuracy units are preserved. The interpreter runs the same script and the runner compares its output with the local ranking. Use `--local` for a credit-free analysis.
 - **7 · Storyboard.** `--count 6` renders the full shot list. The first image becomes the reference for subsequent edits. Optionally provide `--reference PATH` and `--mask PATH` for a localized edit on the first shot. Use the gallery to inspect identity, composition, and lighting consistency.

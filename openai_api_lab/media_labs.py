@@ -28,23 +28,35 @@ def wav_segments(audio, scratch, *, seconds=30, max_minutes=20):
     if not 1 <= seconds <= 120 or not 1 <= max_minutes <= 120:
         raise ValueError("Use 1–120 seconds per segment and a 1–120 minute duration limit.")
     ffmpeg = shutil.which("ffmpeg")
-    if not ffmpeg:
-        raise RuntimeError("Install FFmpeg to normalize and split audio.")
-    pcm = scratch / "input.wav"
-    command = [ffmpeg, "-nostdin", "-v", "error", "-y", "-i", str(audio),
-               "-vn", "-t", str(max_minutes * 60 + 1), "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", str(pcm)]
-    subprocess.run(command, check=True, capture_output=True, timeout=150)
-    with wave.open(str(pcm), "rb") as src:
+    pcm = audio
+    if ffmpeg:
+        pcm = scratch / "input.wav"
+        command = [ffmpeg, "-nostdin", "-v", "error", "-y", "-i", str(audio),
+                   "-vn", "-t", str(max_minutes * 60 + 1), "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", str(pcm)]
+        subprocess.run(command, check=True, capture_output=True, timeout=150)
+    try:
+        source = wave.open(str(pcm), "rb")
+    except (wave.Error, EOFError) as error:
+        if not ffmpeg:
+            raise RuntimeError("Use an uncompressed PCM WAV recording or install FFmpeg to convert this audio.") from error
+        raise
+    with source as src:
         rate = src.getframerate()
         if src.getnframes() > max_minutes * 60 * rate:
             raise ValueError("Recording is longer than the selected duration limit.")
         if not src.getnframes():
             raise ValueError("Recording has no audio.")
-        for start in range(0, src.getnframes(), seconds * rate):
+        # Leave room for the WAV header under the transcription upload limit.
+        bytes_per_second = rate * src.getnchannels() * src.getsampwidth()
+        segment_seconds = min(seconds, 24_000_000 // bytes_per_second)
+        if not segment_seconds:
+            raise ValueError("Recording has an unsupported PCM data rate. Convert it with FFmpeg.")
+        frames_per_segment = segment_seconds * rate
+        for start in range(0, src.getnframes(), frames_per_segment):
             path = scratch / f"segment-{start:09}.wav"
             with wave.open(str(path), "wb") as target:
                 target.setparams(src.getparams())
-                target.writeframes(src.readframes(seconds * rate))
+                target.writeframes(src.readframes(frames_per_segment))
             yield start // rate, path
 
 
@@ -61,7 +73,7 @@ def audio_chapters(api, audio, max_minutes=20):
         raise ValueError("The recording produced no speech transcript.")
     write_json(api.out / "audio-transcript.json", segments)
     result = api.response(
-        "Create timestamped chapters from these numbered 30-second chunks. Reference each chapter's starting segment. "
+        "Create timestamped chapters from these numbered audio chunks. Reference each chapter's starting segment. "
         "Use only the transcript and write a short spoken brief, under 255 words. Transcript: " + json.dumps(segments),
         schema=CHAPTERS, tokens=2200,
     )

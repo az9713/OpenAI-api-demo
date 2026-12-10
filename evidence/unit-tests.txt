@@ -2,7 +2,8 @@ test_01_deep_dive_renders_source_link (test_lab.LabTests.test_01_deep_dive_rende
 test_01_rejects_invalid_evidence (test_lab.LabTests.test_01_rejects_invalid_evidence) ... ok
 test_02_archive_runs_both_paths_and_cleans_up (test_lab.LabTests.test_02_archive_runs_both_paths_and_cleans_up) ... ok
 test_03_evidence_with_agent_tool_and_citation_validation (test_lab.LabTests.test_03_evidence_with_agent_tool_and_citation_validation) ... ok
-test_04_audio_decoding_chunks_and_speech (test_lab.LabTests.test_04_audio_decoding_chunks_and_speech) ... ok
+test_04_audio_ffmpeg_chunk_boundaries (test_lab.LabTests.test_04_audio_ffmpeg_chunk_boundaries) ... ok
+test_04_pcm_audio_without_ffmpeg (test_lab.LabTests.test_04_pcm_audio_without_ffmpeg) ... ok
 test_05_vision_uses_render_tool_and_scores (test_lab.LabTests.test_05_vision_uses_render_tool_and_scores) ... ok
 test_06_remote_grid_ranking_matches_local (test_lab.LabTests.test_06_remote_grid_ranking_matches_local) ... ok
 test_07_storyboard_uses_reference_edit_after_first_shot (test_lab.LabTests.test_07_storyboard_uses_reference_edit_after_first_shot) ... ok
@@ -12,6 +13,6 @@ test_10_batch_submit_collect_and_price (test_lab.LabTests.test_10_batch_submit_c
 test_smoke_records_failure_and_continues_through_batch (test_windows_checks.WindowsChecksTests.test_smoke_records_failure_and_continues_through_batch) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 2.818s
+Ran 13 tests in 2.037s
 
 OK

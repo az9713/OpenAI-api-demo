@@ -4,7 +4,9 @@ import json
 import shutil
 import tempfile
 import unittest
+import wave
 from pathlib import Path
+from unittest.mock import patch
 
 import httpx
 from PIL import Image
@@ -149,17 +151,30 @@ class LabTests(unittest.TestCase):
         self.assertEqual(result[0]["agent"]["uncorrelated_urls"], ["https://example.org/unseen"])
 
     @unittest.skipUnless(shutil.which("ffmpeg"), "FFmpeg unavailable")
-    def test_04_audio_decoding_chunks_and_speech(self):
+    def test_04_audio_ffmpeg_chunk_boundaries(self):
         with tempfile.TemporaryDirectory() as directory:
             windows = list(wav_segments(self.fixture / "audio-test-tone.wav", Path(directory), seconds=1))
             self.assertEqual([i for i, _ in windows], [0, 1])
+
+    def test_04_pcm_audio_without_ffmpeg(self):
+        source = self.fixture / "audio-test-tone.wav"
+        with patch("openai_api_lab.media_labs.shutil.which", return_value=None):
+            with tempfile.TemporaryDirectory() as directory:
+                windows = list(wav_segments(source, Path(directory), seconds=1))
+                self.assertEqual([i for i, _ in windows], [0, 1])
+                with wave.open(str(windows[1][1]), "rb") as segment:
+                    self.assertEqual(segment.getframerate(), 16000)
+                    self.assertEqual(segment.getnframes(), 16000)
+            self.assert_audio_pipeline(source)
+
+    def assert_audio_pipeline(self, source):
         chapters = {"chapters": [{"segment": 1, "title": "Intro", "summary": "Mock"}], "narration": "Test."}
         with self.api({
             ("POST", "/audio/transcriptions"): {"text": "Test recording."},
             ("POST", "/responses"): response(json.dumps(chapters)),
             ("POST", "/audio/speech"): b"ID3smoke-test",
         }) as api:
-            result = audio_chapters(api, self.fixture / "audio-test-tone.wav")
+            result = audio_chapters(api, source)
         self.assertTrue(result.read_bytes().startswith(b"ID3"))
         report = json.loads((self.out / "audio-chapters.json").read_text(encoding="utf-8"))
         self.assertEqual(report["chapters"][0]["start_seconds"], 0)

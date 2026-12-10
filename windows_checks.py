@@ -57,14 +57,13 @@ def smoke(directory, env_file, recording):
     questions.write_text(json.dumps([
         {"query": "What is the surface wave resolution?", "expected": "ocean.txt"},
     ]), encoding="utf-8")
-    has_ffmpeg = bool(shutil.which("ffmpeg"))
-    if has_ffmpeg and not recording:
+    if not recording:
         recording = make_windows_recording(directory / "windows-speech-fixture.wav")
     commands = [
         ("01-deep-dive", ["deep-dive", fixture / "transcript.txt"]),
         ("02-archive", ["archive", corpus, questions]),
         ("03-evidence", ["evidence", fixture / "claims.txt", "--count", "1"]),
-        ("04-audio", ["audio", recording, "--max-minutes", "2"] if recording and has_ffmpeg else None),
+        ("04-audio", ["audio", recording, "--max-minutes", "2"] if recording else None),
         ("05-vision", ["vision", "--count", "1"]),
         ("06-analyst", ["analyst", fixture / "grid.csv"]),
         ("07-storyboard", ["storyboard", "--count", "2"]),
@@ -73,7 +72,7 @@ def smoke(directory, env_file, recording):
         ("10-batch-submit", ["batch-submit", fixture / "benchmark.json", "--count", "1"]),
     ]
     reasons = {
-        "04-audio": "Provide an audio recording with --recording and have FFmpeg on PATH.",
+        "04-audio": "Provide a short PCM WAV recording with --recording.",
         "08-voice": "Use the voice subcommand and speak to the tutor in the browser.",
     }
     summary = directory / "windows-checks.json"
