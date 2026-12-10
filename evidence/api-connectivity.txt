@@ -1,0 +1,1 @@
+OpenAI connection failed before a result was received (ConnectError). Check local DNS/network connectivity before retrying a submission.

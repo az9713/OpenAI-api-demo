@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="lab-access" content="__LAB_ACCESS__">
+  <title>Time dilation · Tutor-in-a-Box</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/tutor.css">
+  <script src="/assets/tutor.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="topic">Special relativity</p>
+    <h1>Time dilation</h1>
+    <p>Talk with an AI voice tutor. Compare a moving clock with a clock at rest, then check your reasoning at 0.8c.</p>
+    <div class="controls">
+      <button id="start">Start voice lesson</button>
+      <button id="stop" disabled>End lesson</button>
+    </div>
+    <p id="status" role="status">Microphone access is requested when you start.</p>
+    <audio id="audio" autoplay></audio>
+    <section aria-labelledby="transcript-heading">
+      <h2 id="transcript-heading">Transcript</h2>
+      <pre id="transcript" tabindex="0"></pre>
+      <button id="save" disabled>Save session log</button>
+    </section>
+  </main>
+</body>
+</html>

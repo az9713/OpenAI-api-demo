@@ -1,0 +1,6 @@
+Recorded verification result
+Browser: Chrome
+Viewport: 390 pixels wide
+Passed: Start lesson, transcript display, delegated SymPy result (gamma = 5/3),
+session log download, hangup, and no JavaScript page errors.
+Setup: simulated microphone and WebRTC events; mocked OpenAI responses.
