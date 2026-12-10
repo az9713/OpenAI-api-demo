@@ -25,5 +25,5 @@ The agent session's JSON Schema format now sends the two documented fields, `typ
 | 3D vision | Passed and saved the requested camera views and report. |
 | Hosted repository maintenance | Passed and saved the index patch, validation output, and follow-up review. |
 | Batch benchmark | Both jobs completed. Sol and Astra each passed the one scored smoke case. |
-| Audio-to-chapters | The retry could not find FFmpeg. The new PCM WAV fallback passed local testing with FFmpeg discovery disabled. A live transcription and speech synthesis run is pending. |
+| Audio-to-chapters | Passed live with the PCM WAV fallback. Transcription and speech synthesis both returned successful responses. Verified one nonempty transcript segment, one chapter, and a decodable 155,520-byte MP3. |
 | Voice tutor | The manual microphone check is pending. |
