@@ -38,7 +38,7 @@ class AgentSession:
         if tools:
             agent["tools"] = list(tools)
         if schema:
-            agent["text"] = {"format": {"type": "json_schema", "name": "lab_result", "schema": schema, "strict": True}}
+            agent["text"] = {"format": {"type": "json_schema", "schema": schema}}
         environment = {"type": "openai_hosted" if hosted else "none"}
         if files:
             environment["files"] = [
@@ -72,8 +72,8 @@ class AgentSession:
         return self.api.json("GET", self.path + suffix, headers=HEADERS, params=params)
 
     def event(self, events):
-        return self.api.json("POST", self.path + "/events",
-                             headers={**HEADERS, "Idempotency-Key": str(uuid4())}, json={"events": events})
+        self.api.request("POST", self.path + "/events",
+                         headers={**HEADERS, "Idempotency-Key": str(uuid4())}, json={"events": events})
 
     def followup(self, content):
         self.event([{"type": "agent.session.input.message", "input": message(content)}])

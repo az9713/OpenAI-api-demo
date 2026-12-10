@@ -102,7 +102,9 @@ class API:
     def request(self, method, path, **kwargs):
         started = time.monotonic()
         response = self.client.request(method, path, **kwargs)
-        data = response.json() if "application/json" in response.headers.get("content-type", "") else None
+        data = (response.json()
+                if response.content and "application/json" in response.headers.get("content-type", "")
+                else None)
         usage = data.get("usage") if isinstance(data, dict) else None
         body = kwargs.get("json") or {}
         model = body.get("model") or (kwargs.get("data") or {}).get("model")

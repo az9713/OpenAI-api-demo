@@ -52,6 +52,8 @@ class LabTests(unittest.TestCase):
             result = routes[key]
             if callable(result):
                 result = result(request)
+            if isinstance(result, httpx.Response):
+                return result
             if isinstance(result, bytes):
                 return httpx.Response(200, content=result)
             return httpx.Response(200, json=result)
@@ -99,7 +101,10 @@ class LabTests(unittest.TestCase):
 
         def start(request):
             self.assertEqual(request.headers["openai-beta"], "agents=v1")
-            self.assertFalse(json.loads(request.content)["stream"])
+            body = json.loads(request.content)
+            self.assertFalse(body["stream"])
+            if action:
+                self.assertEqual(set(body["agent"]["text"]["format"]), {"type", "schema"})
             return {"id": "agent_test"}
 
         def session(_):
@@ -119,7 +124,7 @@ class LabTests(unittest.TestCase):
                     state["turn"] = "turn_2"
                 else:
                     self.fail(f"Unexpected event: {event['type']}")
-            return {"accepted": True}
+            return httpx.Response(202, headers={"Content-Type": "application/json"})
 
         return {
             ("POST", "/agents/sessions"): start,
