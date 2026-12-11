@@ -1,0 +1,203 @@
+name: OpenAI API Coverage Wave
+
+on:
+  workflow_dispatch:
+    inputs:
+      verified_credit_usd:
+        description: 'Confirmed remaining API credit in USD for this wave (8–100)'
+        required: true
+        type: string
+      wave:
+        description: 'Use coverage for the first run and expanded after reviewing it'
+        required: true
+        default: coverage
+        type: choice
+        options:
+          - coverage
+          - expanded
+      case_offset:
+        description: 'Optional additional fixture offset (0–8000) for independent repetitions'
+        required: true
+        default: '0'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openai-api-pilot
+  cancel-in-progress: false
+
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the approved ref
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies and run offline harness checks
+        run: |
+          python -m pip install -r requirements.txt
+          mkdir -p lab-output/github-wave
+          python -m unittest discover -s tests -p test_api_stress.py -v 2>&1 | tee lab-output/github-wave/offline-tests.txt
+
+      - name: Verify OpenAI HTTPS and the pilot allocation
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PILOT_CREDIT_USD: ${{ inputs.verified_credit_usd }}
+        run: |
+          python - <<'PY'
+          import os
+          import re
+
+          import httpx
+
+          amount = os.environ["PILOT_CREDIT_USD"]
+          if not re.fullmatch(r"[0-9]{1,3}(?:\.[0-9]{1,2})?", amount) or not 8 <= float(amount) <= 100:
+              raise SystemExit("Credit must be a verified USD amount between 8 and 100.")
+          key = os.environ.get("OPENAI_API_KEY")
+          if not key:
+              raise SystemExit("Missing repository secret OPENAI_API_KEY.")
+          try:
+              reply = httpx.get(
+                  "https://api.openai.com/v1/models",
+                  headers={"Authorization": "Bearer " + key},
+                  timeout=20,
+                  follow_redirects=False,
+              )
+          except httpx.RequestError as error:
+              raise SystemExit(f"OpenAI HTTPS preflight failed ({type(error).__name__}).") from None
+          if reply.status_code != 200:
+              raise SystemExit(f"OpenAI HTTPS preflight returned HTTP {reply.status_code}.")
+          print("OpenAI HTTPS and authentication verified.")
+          PY
+
+      - name: Run budgeted live checks
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CREDIT_USD: ${{ inputs.verified_credit_usd }}
+          WAVE: ${{ inputs.wave }}
+          CASE_OFFSET: ${{ inputs.case_offset }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          import time
+          from pathlib import Path
+
+          from api_stress.reason_batch import design
+          from api_stress.transport import WAVE_CAPS, text_reservation
+          from openai_api_lab.api import ASTRA, SOL
+
+          out = Path("lab-output/github-wave")
+          offset = os.environ["CASE_OFFSET"]
+          if not re.fullmatch(r"[0-9]{1,4}", offset) or not 0 <= int(offset) <= 8000:
+              raise SystemExit("Fixture offset must be an integer from 0 to 8000.")
+          wave = os.environ["WAVE"]
+          if wave not in {"coverage", "expanded"}:
+              raise SystemExit("Invalid wave.")
+
+          # Allocate 90 percent of verified credit; leave room for billing reconciliation.
+          from decimal import Decimal, ROUND_DOWN
+          credit = (Decimal(os.environ["CREDIT_USD"]) * Decimal("0.90")).quantize(
+              Decimal("0.01"), rounding=ROUND_DOWN
+          )
+          start = (10 if wave == "coverage" else 1000) + int(offset)
+          script = [sys.executable, "-m", "api_stress", "--out", str(out)]
+          charged = ["--verified-remaining", str(credit)]
+          requested = {
+              "agents": (4, 16, "1.20"),
+              "lifecycle": (1, 3, "0.12"),
+              "retrieval": (4, 36, "0.32"),
+              "image": (3, 15, "0.76"),
+              "audio": (4, 35, "0.24"),
+              "replication": (4, 60, "0.12"),
+          }
+
+          def run(arguments, capture=False):
+              return subprocess.run(script + arguments,
+                                    stdout=subprocess.PIPE if capture else None, text=True)
+
+          plan = {"wave": wave, "allocated_usd": str(credit), "start": start, "tracks": {}}
+          batch_limit = int(credit * 1_000_000 * WAVE_CAPS["reasoning"] / 100)
+          batch_count = 0
+          running_limit = 0
+          batch_max = 20 if wave == "coverage" else 180
+          for index in range(start, start + batch_max):
+              limit = sum(text_reservation(model, next(design(1, index, model))["body"])
+                          for model in (SOL, ASTRA))
+              if running_limit + limit > batch_limit:
+                  break
+              running_limit += limit
+              batch_count += 1
+
+          tag = f"github-{os.environ['GITHUB_RUN_ID']}"
+          failed = False
+          batch_submitted = False
+          if batch_count:
+              batch_submitted = run(["batch-submit", "--tag", tag, "--cases", str(batch_count),
+                                     "--start", str(start), *charged]).returncode == 0
+              failed = not batch_submitted
+          plan["batch"] = {"cases_per_model": batch_count, "submitted": batch_submitted}
+
+          for track, (small, large, cost) in requested.items():
+              allocation = credit * WAVE_CAPS[track] / 100
+              count = min(small if wave == "coverage" else large, int(allocation / Decimal(cost)))
+              code = run(["run", track, "--cases", str(count), "--start", str(start),
+                          *charged]).returncode if count else None
+              plan["tracks"][track] = {"scheduled_cases": count, "exit_code": code}
+              failed = failed or code not in {0, None}
+              (out / "wave-status.json").write_text(json.dumps(plan, indent=2) + "\n")
+
+          if batch_submitted:
+              terminal = {"completed", "failed", "cancelled", "expired"}
+              statuses = {}
+              for attempt in range(50):
+                  result = run(["batch-collect", "--tag", tag, *charged], capture=True)
+                  if result.returncode:
+                      failed = True
+                      break
+                  statuses = json.loads(result.stdout)
+                  print("Batch status:", statuses, flush=True)
+                  if len(statuses) == 2 and set(statuses.values()) <= terminal:
+                      break
+                  if attempt < 49:
+                      time.sleep(30)
+              plan["batch"]["status"] = statuses
+              if list(statuses.values()).count("completed") != 2:
+                  failed = True
+                  print("Two completed Batch results were not observed before the collection window closed.")
+
+          (out / "wave-status.json").write_text(json.dumps(plan, indent=2) + "\n")
+          report = run(["report", "--offline-tests", "Offline harness tests passed on GitHub Actions."])
+          if report.returncode or failed:
+              raise SystemExit("Some operations failed or are pending. Inspect the scrubbed artifacts.")
+          PY
+
+      - name: Upload scrubbed wave evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: openai-api-coverage-results
+          path: |
+            lab-output/github-wave/offline-tests.txt
+            lab-output/github-wave/public-results.json
+            lab-output/github-wave/report.html
+            lab-output/github-wave/wave-status.json
+          if-no-files-found: ignore
+          retention-days: 14
