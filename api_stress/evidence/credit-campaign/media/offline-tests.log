@@ -1,0 +1,50 @@
+test_case_design_has_ten_scenes_and_two_defect_magnitudes (test_3dael_capture.ThreeDAELCaptureTests.test_case_design_has_ten_scenes_and_two_defect_magnitudes) ... ok
+test_manifest_loads_all_cases_from_relative_paths (test_3dael_capture.ThreeDAELCaptureTests.test_manifest_loads_all_cases_from_relative_paths) ... ok
+test_lost_ack_keeps_one_write (test_api_campaign.CampaignTests.test_lost_ack_keeps_one_write) ... ok
+test_paired_batch_fits_cap_before_submission (test_api_campaign.CampaignTests.test_paired_batch_fits_cap_before_submission) ... ok
+test_receipt_omits_response_content_and_identity (test_api_campaign.CampaignTests.test_receipt_omits_response_content_and_identity) ... ok
+test_retrieval_gold_and_filename (test_api_campaign.CampaignTests.test_retrieval_gold_and_filename) ... ok
+test_routing_has_explicit_missing_confidence_behavior (test_api_campaign.CampaignTests.test_routing_has_explicit_missing_confidence_behavior) ... ok
+test_faults_require_recovery (test_api_completion.CompletionTests.test_faults_require_recovery) ... ok
+test_hard_answers_are_probabilities (test_api_completion.CompletionTests.test_hard_answers_are_probabilities) ... ok
+test_repeated_write_after_timeout_is_idempotent (test_api_completion.CompletionTests.test_repeated_write_after_timeout_is_idempotent) ... ok
+test_budget_weighting_and_immutability (test_api_stress.StressTests.test_budget_weighting_and_immutability) ... ok
+test_fault_scenarios (test_api_stress.StressTests.test_fault_scenarios) ... ok
+test_multipart_upload_orders_parts_and_deletes_file (test_api_stress.StressTests.test_multipart_upload_orders_parts_and_deletes_file) ... ok
+test_noise_preserves_pcm_format_and_duration (test_api_stress.StressTests.test_noise_preserves_pcm_format_and_duration) ... ok
+test_noise_rewrites_streaming_wav_length_placeholders (test_api_stress.StressTests.test_noise_rewrites_streaming_wav_length_placeholders) ... ok
+test_paid_response_receipt_is_private (test_api_stress.StressTests.test_paid_response_receipt_is_private) ... ok
+test_paired_agent_contract_preserves_tool_results_and_cleanup (test_api_stress.StressTests.test_paired_agent_contract_preserves_tool_results_and_cleanup) ... ok
+test_path_validation (test_api_stress.StressTests.test_path_validation) ... ok
+test_reasoning_and_batch (test_api_stress.StressTests.test_reasoning_and_batch) ... ok
+test_report_omits_private_fields (test_api_stress.StressTests.test_report_omits_private_fields) ... ok
+test_retrieval_distractors_and_abstention (test_api_stress.StressTests.test_retrieval_distractors_and_abstention) ... ok
+test_streaming_decoder_and_truncation (test_api_stress.StressTests.test_streaming_decoder_and_truncation) ... ok
+test_01_deep_dive_renders_source_link (test_lab.LabTests.test_01_deep_dive_renders_source_link) ... ok
+test_01_rejects_invalid_evidence (test_lab.LabTests.test_01_rejects_invalid_evidence) ... ok
+test_02_archive_runs_both_paths_and_cleans_up (test_lab.LabTests.test_02_archive_runs_both_paths_and_cleans_up) ... ok
+test_03_evidence_with_agent_tool_and_citation_validation (test_lab.LabTests.test_03_evidence_with_agent_tool_and_citation_validation) ... ok
+test_04_audio_ffmpeg_chunk_boundaries (test_lab.LabTests.test_04_audio_ffmpeg_chunk_boundaries) ... skipped 'FFmpeg unavailable'
+test_04_pcm_audio_without_ffmpeg (test_lab.LabTests.test_04_pcm_audio_without_ffmpeg) ... ok
+test_05_vision_uses_render_tool_and_scores (test_lab.LabTests.test_05_vision_uses_render_tool_and_scores) ... ok
+test_06_remote_grid_ranking_matches_local (test_lab.LabTests.test_06_remote_grid_ranking_matches_local) ... ok
+test_07_storyboard_uses_reference_edit_after_first_shot (test_lab.LabTests.test_07_storyboard_uses_reference_edit_after_first_shot) ... ok
+test_08_voice_session_and_symbolic_delegation (test_lab.LabTests.test_08_voice_session_and_symbolic_delegation) ... ok
+test_09_repository_verifies_downloaded_patch_and_followup (test_lab.LabTests.test_09_repository_verifies_downloaded_patch_and_followup) ... ok
+test_10_batch_submit_collect_and_price (test_lab.LabTests.test_10_batch_submit_collect_and_price) ... ok
+test_benchmark_blinds_answers_and_keeps_paired_ids (test_showcase.ShowcaseTests.test_benchmark_blinds_answers_and_keeps_paired_ids) ... ok
+test_benchmark_counts_missing_duplicate_and_unrelated_evidence (test_showcase.ShowcaseTests.test_benchmark_counts_missing_duplicate_and_unrelated_evidence) ... ok
+test_budget_shared_across_instances_and_reserved_failures (test_showcase.ShowcaseTests.test_budget_shared_across_instances_and_reserved_failures) ... ok
+test_vision_captures_and_computes_paired_counts (test_showcase.ShowcaseTests.test_vision_captures_and_computes_paired_counts) ... ok
+test_voice_uses_server_reported_billable_seconds (test_showcase.ShowcaseTests.test_voice_uses_server_reported_billable_seconds) ... ok
+test_websocket_audio_transcript_close_and_receipt (test_showcase.ShowcaseTests.test_websocket_audio_transcript_close_and_receipt) ... ok
+test_smoke_records_failure_and_continues_through_batch (test_windows_checks.WindowsChecksTests.test_smoke_records_failure_and_continues_through_batch) ... PENDING 04-audio: Provide a short PCM WAV recording with --recording.
+PENDING 08-voice: Use the voice subcommand and speak to the tutor in the browser.
+ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 2.162s
+
+OK (skipped=1)
+
+Report: <temporary directory>/windows-checks.json

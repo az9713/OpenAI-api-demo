@@ -24,3 +24,16 @@ GitHub Actions runs the four tracks in parallel on independent runners. Each run
 - **batch-progress.json** preserves results from each completed Batch job while the other is pending.
 
 The held-out sets are procedural and reproducible. Measurements describe these fixture families. The speech tests use one synthetic voice and uniform noise, and the agent backend has synthetic state and synthetic writes.
+
+
+## Interpreting the scorecard
+
+- **Confidence routing** is an offline policy replay. Both Batch arms were actually run. The router's cost is the estimated cost the policy would have incurred on those same cases.
+- **Retrieval** distinguishes an answer failure, a source-selection failure, and a missing tool citation. Unanswerable cases require both an abstention and an empty source.
+- **Speech** separates the clean-text control, solving from the first transcript, and preservation of the solver's answer through the readback pipeline. The readback WAV was clean even when the input WAV was noisy. A changed readback can come from synthesis, transcription, or the parsing call.
+- **Vision** compares separate checks with different criteria. Passing all edits establishes success on these pairs. It provides no estimate of how often the judge flags deliberate failures.
+- **Agents** score the final amount and the state changes. A successful write and a failed response therefore appear together in some cases.
+
+The GitHub runner also runs the repository-wide offline suite. Its legacy FFmpeg boundary test is optional on runners where FFmpeg is unavailable. The live campaign speech track uses Python to manipulate WAV frames.
+
+To regenerate the report after downloading the four artifacts, extract their files into separate track folders inside the same directory and run **python -m api_stress.campaign_report DIRECTORY WORKFLOW_RUN_URL**. The report links to the source and per-test evidence.
