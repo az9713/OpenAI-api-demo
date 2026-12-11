@@ -1,0 +1,39 @@
+{
+  "wave": "coverage",
+  "allocated_usd": "81.00",
+  "start": 10,
+  "tracks": {
+    "agents": {
+      "scheduled_cases": 4,
+      "exit_code": 0
+    },
+    "lifecycle": {
+      "scheduled_cases": 1,
+      "exit_code": 0
+    },
+    "retrieval": {
+      "scheduled_cases": 4,
+      "exit_code": 0
+    },
+    "image": {
+      "scheduled_cases": 3,
+      "exit_code": 0
+    },
+    "audio": {
+      "scheduled_cases": 4,
+      "exit_code": 0
+    },
+    "replication": {
+      "scheduled_cases": 4,
+      "exit_code": 0
+    }
+  },
+  "batch": {
+    "cases_per_model": 20,
+    "submitted": true,
+    "status": {
+      "gpt-6.2-sol": "completed",
+      "gpt-6.2-astra": "completed"
+    }
+  }
+}

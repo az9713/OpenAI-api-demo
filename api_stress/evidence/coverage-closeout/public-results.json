@@ -1,0 +1,632 @@
+{
+  "cases": [
+    {
+      "track": "agents",
+      "case": "agent-00010",
+      "arm": "hosted",
+      "fault": "none",
+      "cleanup": "deleted",
+      "observed_text_cost_micros": null,
+      "passed": true,
+      "calls": 2
+    },
+    {
+      "track": "agents",
+      "case": "agent-00010",
+      "arm": "responses",
+      "fault": "none",
+      "passed": true,
+      "calls": 1
+    },
+    {
+      "track": "agents",
+      "case": "agent-00011",
+      "arm": "hosted",
+      "fault": "transient",
+      "cleanup": "deleted",
+      "observed_text_cost_micros": null,
+      "passed": true,
+      "calls": 3
+    },
+    {
+      "track": "agents",
+      "case": "agent-00011",
+      "arm": "responses",
+      "fault": "transient",
+      "passed": true,
+      "calls": 2
+    },
+    {
+      "track": "agents",
+      "case": "agent-00012",
+      "arm": "hosted",
+      "fault": "stale",
+      "cleanup": "deleted",
+      "observed_text_cost_micros": null,
+      "passed": true,
+      "calls": 2
+    },
+    {
+      "track": "agents",
+      "case": "agent-00012",
+      "arm": "responses",
+      "fault": "stale",
+      "passed": true,
+      "calls": 2
+    },
+    {
+      "track": "agents",
+      "case": "agent-00013",
+      "arm": "hosted",
+      "fault": "duplicate",
+      "cleanup": "deleted",
+      "observed_text_cost_micros": null,
+      "passed": true,
+      "calls": 1
+    },
+    {
+      "track": "agents",
+      "case": "agent-00013",
+      "arm": "responses",
+      "fault": "duplicate",
+      "passed": true,
+      "calls": 1
+    },
+    {
+      "track": "audio",
+      "case": "reason-00010",
+      "arm": "noise_2",
+      "solve_correct": true,
+      "spoken_correct": true,
+      "passed": true
+    },
+    {
+      "track": "audio",
+      "case": "reason-00011",
+      "arm": "noise_3",
+      "solve_correct": true,
+      "spoken_correct": true,
+      "passed": true
+    },
+    {
+      "track": "audio",
+      "case": "reason-00012",
+      "arm": "noise_0",
+      "solve_correct": true,
+      "spoken_correct": true,
+      "passed": true
+    },
+    {
+      "track": "audio",
+      "case": "reason-00013",
+      "arm": "noise_1",
+      "solve_correct": true,
+      "spoken_correct": true,
+      "passed": true
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00010",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 488
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00011",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 144
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00012",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 246
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00013",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 161
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00014",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 283
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00015",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 369
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00016",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 311
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00017",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 266
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00018",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 423
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00019",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 409
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00020",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 256
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00021",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 281
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00022",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 503
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00023",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 464
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00024",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 281
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00025",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 231
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00026",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 308
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00027",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 144
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00028",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 361
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00029",
+      "arm": "batch-gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 231
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00010",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 2112
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00011",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 836
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00012",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 964
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00013",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 1304
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00014",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 1472
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00015",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 976
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00016",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 1204
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00017",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 1084
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00018",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 1952
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00019",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 1816
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00020",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 1084
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00021",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 1064
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00022",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 1872
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00023",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 1656
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00024",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 1104
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00025",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 1124
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00026",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 1312
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00027",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 776
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00028",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 1784
+    },
+    {
+      "track": "reasoning",
+      "case": "reason-00029",
+      "arm": "batch-gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 1124
+    },
+    {
+      "track": "image",
+      "case": "image-00010",
+      "arm": "model_judge",
+      "passed": true
+    },
+    {
+      "track": "image",
+      "case": "image-00011",
+      "arm": "model_judge",
+      "passed": true
+    },
+    {
+      "track": "image",
+      "case": "image-00012",
+      "arm": "model_judge",
+      "passed": true
+    },
+    {
+      "track": "lifecycle",
+      "case": "lifecycle-00010",
+      "arm": "conversation",
+      "passed": true
+    },
+    {
+      "track": "lifecycle",
+      "case": "lifecycle-00010",
+      "arm": "moderation",
+      "passed": true
+    },
+    {
+      "track": "lifecycle",
+      "case": "lifecycle-00010",
+      "arm": "http_stream",
+      "passed": true
+    },
+    {
+      "track": "lifecycle",
+      "case": "lifecycle-00010",
+      "arm": "batch_cancel_acceptance",
+      "passed": true
+    },
+    {
+      "track": "lifecycle",
+      "case": "lifecycle-00010",
+      "arm": "multipart_upload",
+      "passed": true
+    },
+    {
+      "track": "replication",
+      "case": "reason-50010",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 768
+    },
+    {
+      "track": "replication",
+      "case": "reason-50010",
+      "arm": "gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 3392
+    },
+    {
+      "track": "replication",
+      "case": "reason-50011",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 810
+    },
+    {
+      "track": "replication",
+      "case": "reason-50011",
+      "arm": "gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 3280
+    },
+    {
+      "track": "replication",
+      "case": "reason-50012",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 634
+    },
+    {
+      "track": "replication",
+      "case": "reason-50012",
+      "arm": "gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 2176
+    },
+    {
+      "track": "replication",
+      "case": "reason-50013",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 314
+    },
+    {
+      "track": "replication",
+      "case": "reason-50013",
+      "arm": "gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 1736
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00010",
+      "arm": "full_context",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00010",
+      "arm": "direct_embeddings",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00010",
+      "arm": "hosted",
+      "answer_correct": false,
+      "evidence_correct": true,
+      "passed": false
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00011",
+      "arm": "full_context",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00011",
+      "arm": "direct_embeddings",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00011",
+      "arm": "hosted",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00012",
+      "arm": "full_context",
+      "answer_correct": false,
+      "evidence_correct": true,
+      "passed": false
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00012",
+      "arm": "direct_embeddings",
+      "answer_correct": false,
+      "evidence_correct": true,
+      "passed": false
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00012",
+      "arm": "hosted",
+      "answer_correct": true,
+      "evidence_correct": false,
+      "passed": false
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00013",
+      "arm": "full_context",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00013",
+      "arm": "direct_embeddings",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00013",
+      "arm": "hosted",
+      "answer_correct": true,
+      "evidence_correct": false,
+      "passed": false
+    }
+  ],
+  "budget": {
+    "agents": {
+      "observed_token_cost_usd": 0.009302,
+      "unsettled_upper_estimate_usd": 4.0,
+      "requests_reserved": 14,
+      "cap_usd": 17.82
+    },
+    "audio": {
+      "observed_token_cost_usd": 0.003774,
+      "unsettled_upper_estimate_usd": 0.72,
+      "requests_reserved": 24,
+      "cap_usd": 9.72
+    },
+    "image": {
+      "observed_token_cost_usd": 0.015666,
+      "unsettled_upper_estimate_usd": 1.65,
+      "requests_reserved": 9,
+      "cap_usd": 10.53
+    },
+    "lifecycle": {
+      "observed_token_cost_usd": 0.000636,
+      "unsettled_upper_estimate_usd": 0.007446,
+      "requests_reserved": 4,
+      "cap_usd": 8.91
+    },
+    "reasoning": {
+      "observed_token_cost_usd": 0.03278,
+      "unsettled_upper_estimate_usd": 0.0,
+      "requests_reserved": 2,
+      "cap_usd": 14.58
+    },
+    "replication": {
+      "observed_token_cost_usd": 0.01311,
+      "unsettled_upper_estimate_usd": 0.0,
+      "requests_reserved": 8,
+      "cap_usd": 8.1
+    },
+    "retrieval": {
+      "observed_token_cost_usd": 0.006964,
+      "unsettled_upper_estimate_usd": 1.04557,
+      "requests_reserved": 20,
+      "cap_usd": 11.34
+    }
+  }
+}

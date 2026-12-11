@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI API stress tests</title>
+<style>
+:root{color-scheme:dark;background:#111722;color:#e6edf7;font:16px/1.6 system-ui}
+body{margin:2.5rem auto;padding:0 1.4rem;max-width:72rem}
+h1,h2{line-height:1.2} h2{margin-top:2rem} a{color:#99c8ff}
+table{width:100%;border-collapse:collapse;margin:.8rem 0 1.4rem}
+th,td{text-align:left;padding:.55rem;vertical-align:top;border-bottom:1px solid #40506a}
+th{background:#223048} p{max-width:74ch} code{color:#bcdbff}
+</style></head><body><main>
+<h1>OpenAI API stress tests</h1>
+<p>Offline harness tests passed on GitHub Actions.</p>
+<p>The table contains live run receipts.</p>
+<h2>API coverage</h2><table><thead><tr><th>API surface</th><th>Evidence</th><th>Check</th></tr></thead>
+<tbody><tr><td>Hosted Agents sessions and tools</td><td>Live results below</td><td>Hosted and Responses arms use the same bounded lookup fixture.</td></tr><tr><td>Responses tool calling</td><td>Live results below</td><td>Full input history retained between tool calls.</td></tr><tr><td>Responses reasoning and structured outputs</td><td>Live results below</td><td>Exact rational answers graded locally.</td></tr><tr><td>Embeddings / Files / Vector Stores / File Search</td><td>Live results below</td><td>Version selection and exact file citations.</td></tr><tr><td>Images generation and editing / Responses vision</td><td>Live results below</td><td>Model-judged edit preservation. Human validation remains separate.</td></tr><tr><td>Speech / Transcriptions</td><td>Live results below</td><td>Synthetic WAV input and output with exact answer checks.</td></tr><tr><td>Conversations / Moderation / HTTP SSE</td><td>Live results below</td><td>State recall, benign moderation smoke, buffered SSE receipt.</td></tr><tr><td>Batch cancellation</td><td>Live results below</td><td>Cancel request acceptance. Terminal cancellation is a separate check.</td></tr><tr><td>GPT Live / Realtime</td><td>No live receipt</td><td>Blocked in this runtime. Existing prior voice harness remains available.</td></tr><tr><td>Multipart Uploads / Files</td><td>Live results below</td><td>Complete an ordered two-part upload, compare downloaded bytes and clean up.</td></tr><tr><td>Webhooks</td><td>No live receipt</td><td>No live implementation in this pass.</td></tr><tr><td>Fine-tuning / hosted Evals / Administration</td><td>No live receipt</td><td>No live implementation in this pass.</td></tr></tbody></table>
+<h2>Live case results</h2>
+<table><thead><tr><th>Track</th><th>Arm</th><th>Recorded cases</th><th>Passed</th></tr></thead>
+<tbody><tr><td>agents</td><td>hosted</td><td>4</td><td>4</td></tr><tr><td>agents</td><td>responses</td><td>4</td><td>4</td></tr><tr><td>audio</td><td>noise_0</td><td>1</td><td>1</td></tr><tr><td>audio</td><td>noise_1</td><td>1</td><td>1</td></tr><tr><td>audio</td><td>noise_2</td><td>1</td><td>1</td></tr><tr><td>audio</td><td>noise_3</td><td>1</td><td>1</td></tr><tr><td>image</td><td>model_judge</td><td>3</td><td>3</td></tr><tr><td>lifecycle</td><td>batch_cancel_acceptance</td><td>1</td><td>1</td></tr><tr><td>lifecycle</td><td>conversation</td><td>1</td><td>1</td></tr><tr><td>lifecycle</td><td>http_stream</td><td>1</td><td>1</td></tr><tr><td>lifecycle</td><td>moderation</td><td>1</td><td>1</td></tr><tr><td>lifecycle</td><td>multipart_upload</td><td>1</td><td>1</td></tr><tr><td>reasoning</td><td>batch-gpt-6.2-astra</td><td>20</td><td>20</td></tr><tr><td>reasoning</td><td>batch-gpt-6.2-sol</td><td>20</td><td>20</td></tr><tr><td>replication</td><td>gpt-6.2-astra</td><td>4</td><td>4</td></tr><tr><td>replication</td><td>gpt-6.2-sol</td><td>4</td><td>4</td></tr><tr><td>retrieval</td><td>direct_embeddings</td><td>4</td><td>3</td></tr><tr><td>retrieval</td><td>full_context</td><td>4</td><td>3</td></tr><tr><td>retrieval</td><td>hosted</td><td>4</td><td>1</td></tr></tbody></table>
+<h2>Spend ledger</h2>
+<table><thead><tr><th>Track</th><th>Estimated observed USD</th><th>Unsettled reserve USD</th></tr></thead>
+<tbody><tr><td>agents</td><td>0.009302</td><td>4.000000</td></tr><tr><td>audio</td><td>0.003774</td><td>0.720000</td></tr><tr><td>image</td><td>0.015666</td><td>1.650000</td></tr><tr><td>lifecycle</td><td>0.000636</td><td>0.007446</td></tr><tr><td>reasoning</td><td>0.032780</td><td>0.000000</td></tr><tr><td>replication</td><td>0.013110</td><td>0.000000</td></tr><tr><td>retrieval</td><td>0.006964</td><td>1.045570</td></tr></tbody></table>
+<p>Reservations and token-rate estimates are local bookkeeping. Provider billing is authoritative.
+Raw API receipts stay private. See the <a href="README.md">reproduction guide</a>.</p>
+</main></body></html>

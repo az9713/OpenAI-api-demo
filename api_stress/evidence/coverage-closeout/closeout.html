@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenAI API benchmark closeout</title><style>:root{color-scheme:dark;background:#111722;color:#e6edf7;font:16px/1.55 system-ui}body{max-width:72rem;margin:2rem auto;padding:0 1.2rem}a{color:#9bcaff}table{width:100%;border-collapse:collapse;margin-bottom:1.5rem}th,td{border-bottom:1px solid #40506a;padding:.5rem;text-align:left;vertical-align:top}</style><main><h1>OpenAI API benchmark closeout</h1>
+<h2>Coverage Wave 1</h2>
+<p><a href="https://github.com/az9713/OpenAI-api-demo/actions/runs/48726402883">GitHub Actions run</a> � <a href="../coverage-wave-1/README.md">Scorecard</a></p>
+<table><thead><tr><th>Track and arm</th><th>Result rows</th><th>Passed</th></tr></thead><tbody>
+<tr><td>agents / hosted</td><td>4</td><td>4</td></tr>
+<tr><td>agents / responses</td><td>4</td><td>4</td></tr>
+<tr><td>image / model_judge</td><td>3</td><td>3</td></tr>
+<tr><td>lifecycle / batch_cancel_acceptance</td><td>1</td><td>1</td></tr>
+<tr><td>lifecycle / conversation</td><td>1</td><td>1</td></tr>
+<tr><td>lifecycle / http_stream</td><td>1</td><td>1</td></tr>
+<tr><td>lifecycle / moderation</td><td>1</td><td>1</td></tr>
+<tr><td>lifecycle / multipart_upload</td><td>1</td><td>1</td></tr>
+<tr><td>reasoning / batch-gpt-6.2-astra</td><td>20</td><td>20</td></tr>
+<tr><td>reasoning / batch-gpt-6.2-sol</td><td>20</td><td>20</td></tr>
+<tr><td>replication / gpt-6.2-astra</td><td>4</td><td>4</td></tr>
+<tr><td>replication / gpt-6.2-sol</td><td>4</td><td>4</td></tr>
+<tr><td>retrieval / direct_embeddings</td><td>4</td><td>3</td></tr>
+<tr><td>retrieval / full_context</td><td>4</td><td>4</td></tr>
+<tr><td>retrieval / hosted</td><td>4</td><td>2</td></tr>
+</tbody></table>
+<p>USD 0.078878 in ledger text estimates, USD 0.105722 in separate hosted text estimates, and USD 6.763016 in unsettled reservations.</p>
+<h2>Audio retry</h2>
+<p><a href="https://github.com/az9713/OpenAI-api-demo/actions/runs/48728605991">GitHub Actions run</a> � <a href="../audio-retry/README.md">Scorecard</a></p>
+<table><thead><tr><th>Track and arm</th><th>Result rows</th><th>Passed</th></tr></thead><tbody>
+<tr><td>audio / noise_0</td><td>1</td><td>1</td></tr>
+<tr><td>audio / noise_1</td><td>1</td><td>1</td></tr>
+<tr><td>audio / noise_2</td><td>1</td><td>1</td></tr>
+<tr><td>audio / noise_3</td><td>1</td><td>1</td></tr>
+</tbody></table>
+<p>USD 0.004150 in ledger text estimates, USD 0.000000 in separate hosted text estimates, and USD 0.720000 in unsettled reservations.</p>
+<h2>Coverage run 2</h2>
+<p><a href="https://github.com/az9713/OpenAI-api-demo/actions/runs/48729887046">GitHub Actions run</a> � <a href="report.html">Scorecard</a></p>
+<table><thead><tr><th>Track and arm</th><th>Result rows</th><th>Passed</th></tr></thead><tbody>
+<tr><td>agents / hosted</td><td>4</td><td>4</td></tr>
+<tr><td>agents / responses</td><td>4</td><td>4</td></tr>
+<tr><td>audio / noise_0</td><td>1</td><td>1</td></tr>
+<tr><td>audio / noise_1</td><td>1</td><td>1</td></tr>
+<tr><td>audio / noise_2</td><td>1</td><td>1</td></tr>
+<tr><td>audio / noise_3</td><td>1</td><td>1</td></tr>
+<tr><td>image / model_judge</td><td>3</td><td>3</td></tr>
+<tr><td>lifecycle / batch_cancel_acceptance</td><td>1</td><td>1</td></tr>
+<tr><td>lifecycle / conversation</td><td>1</td><td>1</td></tr>
+<tr><td>lifecycle / http_stream</td><td>1</td><td>1</td></tr>
+<tr><td>lifecycle / moderation</td><td>1</td><td>1</td></tr>
+<tr><td>lifecycle / multipart_upload</td><td>1</td><td>1</td></tr>
+<tr><td>reasoning / batch-gpt-6.2-astra</td><td>20</td><td>20</td></tr>
+<tr><td>reasoning / batch-gpt-6.2-sol</td><td>20</td><td>20</td></tr>
+<tr><td>replication / gpt-6.2-astra</td><td>4</td><td>4</td></tr>
+<tr><td>replication / gpt-6.2-sol</td><td>4</td><td>4</td></tr>
+<tr><td>retrieval / direct_embeddings</td><td>4</td><td>3</td></tr>
+<tr><td>retrieval / full_context</td><td>4</td><td>3</td></tr>
+<tr><td>retrieval / hosted</td><td>4</td><td>1</td></tr>
+</tbody></table>
+<p>USD 0.082232 in ledger text estimates, USD 0.000000 in separate hosted text estimates, and USD 7.423016 in unsettled reservations.</p>
+<h2>Coverage run 2 interpretation</h2>
+<p>GitHub conclusion is success. Batch status is gpt-6.2-astra completed, gpt-6.2-sol completed.</p>
+<p>Both runs used coverage mode and started at fixture 10. Treat run 2 as a repeatability check. Its matching fixture IDs do not add new independent cases.</p>
+<table><thead><tr><th>Track</th><th>Left arm</th><th>Right arm</th><th>Matched</th><th>Left-only pass</th><th>Right-only pass</th><th>Exact paired p</th></tr></thead><tbody>
+<tr><td>agents</td><td>hosted</td><td>responses</td><td>4</td><td>0</td><td>0</td><td>1.000</td></tr>
+<tr><td>retrieval</td><td>full_context</td><td>direct_embeddings</td><td>4</td><td>0</td><td>0</td><td>1.000</td></tr>
+<tr><td>retrieval</td><td>full_context</td><td>hosted</td><td>4</td><td>2</td><td>0</td><td>0.500</td></tr>
+<tr><td>reasoning</td><td>batch-gpt-6.2-sol</td><td>batch-gpt-6.2-astra</td><td>20</td><td>0</td><td>0</td><td>1.000</td></tr>
+</tbody></table>
+<p>The comparisons are exploratory. A tie on these fixtures does not establish equivalence on other tasks.</p>
+<h2>Credit reconciliation</h2>
+<p>Identifiable text estimates total USD 0.270982 across these three runs. The receipts also contain USD 14.906032 in unsettled reservations.</p>
+<p>Hosted estimates overlap their local reservations. Unpriced image, audio and other operations may contribute additional charges. The exact credit debit requires provider billing. These totals exclude the earlier connectivity pilot and separate scale benchmarks.</p>
+<h2>Coverage and open scope</h2>
+<table><thead><tr><th>Project</th><th>Evaluated in this suite</th><th>Still outside this suite</th></tr></thead><tbody>
+<tr><td>Agents</td><td>Synthetic lookups with transient errors, stale data, and duplicates.</td><td>External writes, side-effect deduplication, and real network timeouts.</td></tr>
+<tr><td>Reasoning</td><td>Exact rational physics and logic through Batch.</td><td>Confidence-based routing and harder task families.</td></tr>
+<tr><td>Retrieval</td><td>Full context, direct Embeddings, and File Search with dated source checks.</td><td>Generalization to a real document collection.</td></tr>
+<tr><td>Images</td><td>Image generation, edits, and an automated visual judge.</td><td>Independent grading and actual 3DAEL scenes.</td></tr>
+<tr><td>Audio</td><td>File-based speech, noisy input, transcription, and exact answer read-back.</td><td>Speed stress and live voice interruptions or reconnection.</td></tr>
+<tr><td>Lifecycle</td><td>Conversations, Moderation, HTTP SSE, Batch cancel acceptance, and multipart Uploads.</td><td>Terminal cancellation, webhook replay, and streaming resumption.</td></tr>
+<tr><td>Replication</td><td>Exact-answer comparisons on disjoint fixture IDs.</td><td>Optional hosted training and Evals.</td></tr>
+</tbody></table>
+</main></html>
