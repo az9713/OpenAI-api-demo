@@ -30,8 +30,9 @@ def fingerprint(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()[:16]
 
 class Budget:
-    def __init__(self, root):
+    def __init__(self, root, *, caps=None):
         root.mkdir(parents=True, exist_ok=True)
+        self.caps = CAPS if caps is None else dict(caps)
         self.path = root / "budget.sqlite3"
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("CREATE TABLE IF NOT EXISTS reservations ("
@@ -47,8 +48,8 @@ class Budget:
                 raise RuntimeError(f"{project}/{key} already reserved. Inspect its receipt before retrying.")
             total = db.execute("SELECT COALESCE(SUM(COALESCE(actual_micros,limit_micros)),0) "
                                "FROM reservations WHERE project=?", (project,)).fetchone()[0]
-            if total + micros > CAPS[project]:
-                raise RuntimeError(f"{project} would exceed its USD {CAPS[project]/1e6:g} cap.")
+            if total + micros > self.caps[project]:
+                raise RuntimeError(f"{project} would exceed its USD {self.caps[project]/1e6:g} cap.")
             db.execute("INSERT INTO reservations VALUES (?,?,?,NULL)", (project,key,micros))
 
     def settle(self, project,key,micros):
@@ -65,7 +66,7 @@ class Budget:
                             "COALESCE(SUM(CASE WHEN actual_micros IS NULL THEN limit_micros ELSE 0 END),0),"
                             "COUNT(*) FROM reservations GROUP BY project").fetchall()
         return {p:{"observed_token_cost_usd":a/1e6,"unsettled_upper_estimate_usd":r/1e6,
-                   "requests_reserved":n,"cap_usd":CAPS[p]/1e6}
+                   "requests_reserved":n,"cap_usd":self.caps[p]/1e6}
                 for p,a,r,n in rows}
 
 def token_cost(model, usage, batch=False):

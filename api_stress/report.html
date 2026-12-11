@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI API stress tests</title>
+<style>
+:root{color-scheme:dark;background:#111722;color:#e6edf7;font:16px/1.6 system-ui}
+body{margin:2.5rem auto;padding:0 1.4rem;max-width:72rem}
+h1,h2{line-height:1.2} h2{margin-top:2rem} a{color:#99c8ff}
+table{width:100%;border-collapse:collapse;margin:.8rem 0 1.4rem}
+th,td{text-align:left;padding:.55rem;vertical-align:top;border-bottom:1px solid #40506a}
+th{background:#223048} p{max-width:74ch} code{color:#bcdbff}
+</style></head><body><main>
+<h1>OpenAI API stress tests</h1>
+<p>All 19 tests in the local checkout passed, including 11 new stress harness tests. No live responses were measured.</p>
+<p>No new live requests or charges were recorded. The managed Windows runner lacks an approved route to api.openai.com.</p>
+<h2>API coverage</h2><table><thead><tr><th>API surface</th><th>Evidence</th><th>Check</th></tr></thead>
+<tbody><tr><td>Hosted Agents sessions and tools</td><td>No live receipt</td><td>Hosted and Responses arms use the same bounded lookup fixture.</td></tr><tr><td>Responses tool calling</td><td>No live receipt</td><td>Full input history retained between tool calls.</td></tr><tr><td>Responses reasoning and structured outputs</td><td>No live receipt</td><td>Exact rational answers graded locally.</td></tr><tr><td>Embeddings / Files / Vector Stores / File Search</td><td>No live receipt</td><td>Version selection and exact file citations.</td></tr><tr><td>Images generation and editing / Responses vision</td><td>No live receipt</td><td>Model-judged edit preservation. Human validation remains separate.</td></tr><tr><td>Speech / Transcriptions</td><td>No live receipt</td><td>Synthetic WAV input and output with exact answer checks.</td></tr><tr><td>Conversations / Moderation / HTTP SSE</td><td>No live receipt</td><td>State recall, benign moderation smoke, buffered SSE receipt.</td></tr><tr><td>Batch cancellation</td><td>No live receipt</td><td>Cancel request acceptance. Terminal cancellation is a separate check.</td></tr><tr><td>GPT Live / Realtime</td><td>No live receipt</td><td>Blocked in this runtime. Existing prior voice harness remains available.</td></tr><tr><td>Multipart Uploads / Files</td><td>No live receipt</td><td>Complete an ordered two-part upload, compare downloaded bytes and clean up.</td></tr><tr><td>Webhooks</td><td>No live receipt</td><td>No live implementation in this pass.</td></tr><tr><td>Fine-tuning / hosted Evals / Administration</td><td>No live receipt</td><td>No live implementation in this pass.</td></tr></tbody></table>
+<h2>Live case results</h2>
+<table><thead><tr><th>Track</th><th>Arm</th><th>Recorded cases</th><th>Passed</th></tr></thead>
+<tbody><tr><td colspan="4">No live case results</td></tr></tbody></table>
+<h2>Spend ledger</h2>
+<table><thead><tr><th>Track</th><th>Estimated observed USD</th><th>Unsettled reserve USD</th></tr></thead>
+<tbody><tr><td colspan="3">No billable requests in this run</td></tr></tbody></table>
+<p>Reservations and token-rate estimates are local bookkeeping. Provider billing is authoritative.
+Raw API receipts stay private. See the <a href="README.md">reproduction guide</a>.</p>
+</main></body></html>

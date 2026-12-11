@@ -20,6 +20,8 @@ The examples below use `python`. Use `.\.venv\Scripts\python.exe` if you created
 
 ## Scale experiments
 
+The [API stress-test harness](api_stress/README.md) covers paired hosted Agents and Responses tool calls, API lifecycle tests, and reasoning, retrieval, image, and audio experiments. See the [HTML scorecard](api_stress/report.html) for coverage and evidence.
+
 The [scale experiment guide](showcase/README.md) covers Batch workflow reliability, automated live voice testing, and paired 3D camera evaluation. The [run report](showcase/report.md) links to reproducible tests and public receipts.
 
 ## The ten projects
