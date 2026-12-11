@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Seven OpenAI API projects | Test and evidence walkthrough</title><style>
+:root{color-scheme:dark;--ink:#e8edf5;--muted:#acbacd;--line:#354255;--panel:#1b2636;--bg:#111925;--accent:#a6d7ff;font:16px/1.65 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+body{margin:0}main{max-width:75rem;margin:auto;padding:1.5rem clamp(.9rem,4vw,3rem) 4rem}
+h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.12;letter-spacing:-.02em}
+h2{margin-top:2.3rem;line-height:1.25}h3{line-height:1.3}
+a{color:var(--accent);overflow-wrap:anywhere} p,li{max-width:80ch}
+nav{border-bottom:1px solid var(--line);display:flex;gap:.5rem;margin:1rem 0 1.7rem;flex-wrap:wrap}
+button{appearance:none;border:1px solid var(--line);border-radius:.45rem .45rem 0 0;background:var(--panel);color:var(--muted);padding:.7rem 1rem;font:600 1rem/1.35 system-ui;cursor:pointer}
+button[aria-selected=true]{color:#0f1a26;background:var(--accent);border-color:var(--accent)}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+pre{background:#0d141e;padding:1rem;border:1px solid var(--line);border-radius:.5rem;overflow:auto}
+code{font: .9rem/1.55 ui-monospace,monospace}
+div.toc{background:var(--panel);border:1px solid var(--line);border-radius:.5rem;padding:.3rem .9rem;max-width:48rem}
+table{width:100%;border-collapse:collapse;font-size:.94rem}th{text-align:left;background:var(--panel)}
+td,th{padding:.6rem;border-bottom:1px solid var(--line);vertical-align:top}.table-wrap{overflow-x:auto;margin:1rem 0}
+[hidden]{display:none!important}
+</style></head>
+<body><main><nav aria-label="Report sections" role="tablist">
+<button aria-controls="tests" aria-selected="true" id="tests-tab" role="tab" type="button">Projects and results</button>
+<button aria-controls="actions" aria-selected="false" id="actions-tab" role="tab" type="button">How GitHub Actions ran the tests</button>
+</nav>
+<section aria-labelledby="tests-tab" id="tests" role="tabpanel" tabindex="0"><div class="toc">
+<ul>
+<li><a href="#1-hosted-agents-versus-responses-tool-calling">1. Hosted Agents versus Responses tool calling</a></li>
+<li><a href="#2-sol-versus-astra-on-harder-exact-answer-reasoning">2. Sol versus Astra on harder exact-answer reasoning</a></li>
+<li><a href="#3-conflicting-source-retrieval">3. Conflicting-source retrieval</a><ul>
+<li><a href="#why-full-context-scored-68">Why full context scored 6/8</a></li>
+</ul>
+</li>
+<li><a href="#4-image-generation-editing-and-visual-judging">4. Image generation, editing, and visual judging</a></li>
+<li><a href="#5-audio-robustness-and-the-58-result">5. Audio robustness and the 5/8 result</a></li>
+<li><a href="#6-api-lifecycle-and-failure-checks">6. API lifecycle and failure checks</a></li>
+<li><a href="#7-independent-replication">7. Independent replication</a></li>
+<li><a href="#reading-the-receipts-and-cost-ledger">Reading the receipts and cost ledger</a></li>
+<li><a href="#whats-next">What's next</a></li>
+</ul>
+</div>
+<h1 id="seven-openai-api-projects-explained">Seven OpenAI API projects, explained</h1>
+<p>This walkthrough explains what each endpoint contributed, how the harness scored its output, and how to verify the result from GitHub. It describes the <strong>completion run</strong>, then points back to the earlier Batch benchmark where relevant. The code blocks are shortened from the linked source. Fixture calculations are reproducible locally.</p>
+<p><strong>Completion run</strong> recorded <strong>96 passes across 116 scored rows</strong> on GitHub Actions. A row can be a model answer, a local oracle result, or a simulated routing decision. Several rows can come from one fixture. The workflow recorded no technical case errors. The accompanying offline test log shows 36 discovered, 35 passed, and one skipped because FFmpeg was unavailable. The file-audio benchmark uses PCM WAV and did run. <a href="https://github.com/az9713/OpenAI-api-demo/actions/runs/48732300328">Actions job and artifact</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/main/api_stress/evidence/project-completion/public-results.json">Case-level JSON and budget</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/main/api_stress/evidence/project-completion/offline-tests.txt">Offline receipt</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/main/api_stress/evidence/project-completion/report.html">Original HTML scorecard</a></p>
+<h2 id="1-hosted-agents-versus-responses-tool-calling">1. Hosted Agents versus Responses tool calling</h2>
+<p><strong>API roles.</strong> Hosted Agents manages an agent session, tracks its turns, and reports pending tool calls. Python still owns the invoice tool and submits a tool-result event tied to the correct turn and call. In the Responses arm, Python explicitly retains the conversation trajectory and sends the model output and tool result back in a new request. The hosted environment is OpenAI-hosted. The invoice writes are synthetic and occur in memory in the test process. <a href="https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/create">Hosted session reference</a> · <a href="https://developers.openai.com/api/docs/guides/function-calling">Function calling</a></p>
+<pre><code class="language-python"># Hosted session. The event binds an application result to one tool call.
+{
+    "type": "agent.session.input.tool_result",
+    "turn_id": turn_id,
+    "call_id": call_id,
+    "success": True,
+    "output": json.dumps(tool_result),
+}
+
+# Responses. Retain the returned model items and append a function result.
+history = [*history, *response["output"]]
+history.append({
+    "type": "function_call_output",
+    "call_id": call_id,
+    "output": json.dumps(tool_result),
+})
+</code></pre>
+<p><strong>Test.</strong> Each arm receives the same four invoices and instructions. The Python tool injects an initial timeout, a partial read, a stale cache response, or a timeout after a write has already happened. A write is allowed only after a current invoice was read and the ID and amount match. The application indexes writes by request ID, so replaying that same ID cannot add a second debit. The pass predicate requires the model to return the exact amount and the fixture to contain one correct write. Call counts let the reader inspect extra calls. A correct final amount plus one write is the predicate. It does not independently certify that the model acknowledged every retried operation.</p>
+<pre><code class="language-python">known = args["request_id"] in self.writes
+self.writes.setdefault(args["request_id"], args["amount"])
+if self.fault == "duplicate" and not known:
+    return {"error": "timeout_after_commit", "retryable": True}
+</code></pre>
+<p><strong>Result.</strong> Both arms passed <strong>4/4</strong>. The test verifies recovery in a small simulated application. The Python tool's idempotency key is what prevents a duplicate write. Treating the model as the idempotency mechanism would be a different design. The four cases do not establish equivalent reliability at scale. <a href="https://github.com/az9713/OpenAI-api-demo/blob/3351c08381163882d841dca2f5d5ce48cccd4b54/api_stress/completion.py#L36-L84">Fault injection and scoring</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/3351c08381163882d841dca2f5d5ce48cccd4b54/api_stress/agents_lifecycle.py#L43-L101">Two agent loops</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/main/api_stress/evidence/project-completion/public-results.json#L1-L83">Agent receipts</a></p>
+<h2 id="2-sol-versus-astra-on-harder-exact-answer-reasoning">2. Sol versus Astra on harder exact-answer reasoning</h2>
+<p><strong>API roles.</strong> Responses accepts the question and a JSON schema. The answer is a string so fractions can retain exact precision. Structured Outputs constrains the response shape. The local oracle checks the mathematics. The earlier experiment put independent Responses requests in JSONL for Batch, then matched returned results by custom ID. The harder comparison made individual Responses requests for both models on each question, which lets the same run evaluate a hypothetical routing policy. <a href="https://developers.openai.com/api/reference/resources/responses/methods/create">Responses reference</a> · <a href="https://developers.openai.com/api/docs/guides/batch">Batch guide</a></p>
+<pre><code class="language-python"># The local exact-answer predicate accepts equivalent fractions.
+correct = Fraction(candidate["answer"]) == Fraction(case.answer)
+
+# The experiment runs both models. This evaluates which one a policy would use.
+escalate = predictions[SOL][1] &lt; 80
+chosen = ASTRA if escalate else SOL
+</code></pre>
+<p>The harder fixtures include conditional selection from a three-color urn and a qubit with a probabilistic X gate after a Hadamard. For the urn, conditioning on exactly two green balls leaves three draws from the red/blue population. The oracle divides the count of two-red/one-blue and three-red combinations by the total three-draw combinations. This makes the comparison exact even if the response expresses the ratio with a different denominator.</p>
+<p><strong>Result.</strong> The earlier Batch set tied at <strong>20/20 each</strong>. On the main harder set, Sol scored <strong>12/12</strong> and Astra <strong>6/12</strong>. Sol's confidence was never below 80, so the router made <strong>zero escalations</strong>. Its projected score and estimated cost were therefore Sol's. The experiment paid for both model outputs and provides no evidence about whether an escalation helps on a low-confidence case. The run tests the chosen models and settings on these fixtures, with no sweep over reasoning-effort settings. <a href="https://github.com/az9713/OpenAI-api-demo/blob/3351c08381163882d841dca2f5d5ce48cccd4b54/api_stress/completion.py#L86-L117">Reasoning generator and scoring</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/3351c08381163882d841dca2f5d5ce48cccd4b54/api_stress/reason_batch.py">Batch implementation</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/main/api_stress/evidence/coverage-wave-1/README.md">Earlier Batch scores</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/main/api_stress/evidence/project-completion/README.md#confidence-routing">Completion results</a></p>
+<h2 id="3-conflicting-source-retrieval">3. Conflicting-source retrieval</h2>
+<p>Each question has two documents for the target permit and eight distractors from four neighboring permits. The 2026 document supersedes its 2025 counterpart for the as-of date. Two questions ask for a renewal fee absent from the corpus. The expected output in those cases is the literal string UNKNOWN with an empty source.</p>
+<div aria-label="Scrollable table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th>What the model receives</th>
+<th>Evidence that counts</th>
+<th style="text-align: right;">Passed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full context</td>
+<td>All ten named documents inline in Responses</td>
+<td>Exact source filename, or empty for UNKNOWN</td>
+<td style="text-align: right;">6/8</td>
+</tr>
+<tr>
+<td>Direct Embeddings</td>
+<td>The top four documents selected by local cosine similarity after POST /embeddings</td>
+<td>Same filename rule as full context</td>
+<td style="text-align: right;">8/8</td>
+</tr>
+<tr>
+<td>Hosted File Search</td>
+<td>A Responses tool searches the ten documents uploaded with Files into a Vector Store. The tool is forced and can return up to five results.</td>
+<td>Exact source filename plus a matching file annotation when a source is expected</td>
+<td style="text-align: right;">3/8</td>
+</tr>
+</tbody>
+</table></div>
+<p>The hosted evidence requirement is stricter. Its end-to-end score therefore cannot isolate retrieval recall or rank it on the same citation criterion as the other arms. The files and test Vector Store are deleted after each case where cleanup succeeds. <a href="https://developers.openai.com/api/docs/guides/tools-file-search">File Search guide</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/3351c08381163882d841dca2f5d5ce48cccd4b54/api_stress/experiments.py#L38-L115">Retrieval implementation</a></p>
+<pre><code class="language-python">evidence = (
+    value["source"] == reference
+    and (
+        arm != "hosted" or not reference
+        or any(item.get("filename") == reference for item in annotations(result))
+    )
+)
+answer_correct = value["answer"].strip().upper() == case.answer
+passed = answer_correct and evidence
+</code></pre>
+<h3 id="why-full-context-scored-68">Why full context scored 6/8</h3>
+<p>Both failed rows had the <strong>correct source field and a failed answer comparison</strong>. Neither was an abstention case. Since full context supplied every file, neither failure resulted from a retrieval stage omitting the required document. The evaluator requires the stripped string to equal the expected number exactly, so an erroneous value and a correct value with extra units would both fail. The public receipt does not include the raw answer string. It cannot distinguish a date-selection error, an extraction error, or a formatting mismatch. The old values below are fixture distractors, not observed model answers.</p>
+<div aria-label="Scrollable table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Failed row</th>
+<th>Question and expected value</th>
+<th>Correct source</th>
+<th style="text-align: right;">Older conflicting value</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>retrieval-00090</td>
+<td>Validity for permit-00090 as of Dec 1, 2026. Expected 44 days, output string 44.</td>
+<td>permit-00090-2026.txt</td>
+<td style="text-align: right;">69 days</td>
+<td><a href="https://github.com/az9713/OpenAI-api-demo/blob/main/api_stress/evidence/project-completion/public-results.json#L327-L335">answer false, evidence true</a></td>
+</tr>
+<tr>
+<td>retrieval-00096</td>
+<td>Same question for permit-00096. Expected 50 days, output string 50.</td>
+<td>permit-00096-2026.txt</td>
+<td style="text-align: right;">75 days</td>
+<td><a href="https://github.com/az9713/OpenAI-api-demo/blob/main/api_stress/evidence/project-completion/public-results.json#L471-L479">answer false, evidence true</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>This separation is useful in practice. A correct citation field does not establish that the value in the answer agrees with the document. For this synthetic dataset, a stronger evaluator would retain normalized and raw answer fields and independently extract the number from the cited sentence. <a href="https://github.com/az9713/OpenAI-api-demo/blob/3351c08381163882d841dca2f5d5ce48cccd4b54/api_stress/cases.py#L100-L116">Deterministic permit fixtures</a></p>
+<h2 id="4-image-generation-editing-and-visual-judging">4. Image generation, editing, and visual judging</h2>
+<p><strong>API roles.</strong> POST /images/generations makes a PNG with a red shape on the left and black star on the right. POST /images/edits sends that PNG as multipart data and requests a blue replacement while preserving the other objects and layout. Responses receives both images and asks a model whether all requested constraints hold. A local Pillow check independently counts red and blue pixels in the left half. A separate local generator draws four labeled bars with known heights, then asks Responses to identify the tallest. <a href="https://developers.openai.com/api/docs/guides/image-generation">Image API guide</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/3351c08381163882d841dca2f5d5ce48cccd4b54/api_stress/experiments.py#L187-L209">Generation, edit and vision request code</a></p>
+<pre><code class="language-python"># Exact chart answer comes from the locally generated heights.
+expected = str(values.index(max(values)) + 1)
+
+# Deterministic pixel predicate for the left-side edit.
+color_pass = red &gt; 50 and blue &gt; 50 and red_after &lt; red / 3
+</code></pre>
+<p><strong>Result.</strong> The vision model approved <strong>3/3</strong> edits. The color predicate independently passed <strong>3/3</strong>, and the chart oracle passed <strong>4/4</strong>. The independent edit check covers color and approximate location. Shape identity and star preservation were judged by the model in this run. The public archive keeps the scores. Generated before/after PNGs stayed in the workflow's private output directory and were not in the uploaded artifact. <a href="https://github.com/az9713/OpenAI-api-demo/blob/3351c08381163882d841dca2f5d5ce48cccd4b54/api_stress/completion.py#L119-L147">Local oracles</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/main/api_stress/evidence/project-completion/public-results.json#L520-L580">Image result rows</a></p>
+<h2 id="5-audio-robustness-and-the-58-result">5. Audio robustness and the 5/8 result</h2>
+<p><strong>API roles.</strong> POST /audio/speech turns a synthetic written question into WAV at the requested speed. Local Python adds deterministic PCM noise and rebuilds the WAV frame length when needed. POST /audio/transcriptions turns that noisy question into text. Responses solves the resulting text. Speech reads the answer aloud, Transcription reads it back, and a second Responses call extracts the fraction from that transcript. A local Fraction comparison grades both checkpoints. This is the file-based HTTPS fallback from the plan. <a href="https://developers.openai.com/api/docs/guides/text-to-speech">Speech API guide</a> · <a href="https://developers.openai.com/api/docs/guides/transcription">Transcription guide</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/3351c08381163882d841dca2f5d5ce48cccd4b54/api_stress/experiments.py#L118-L178">Audio code</a></p>
+<pre><code class="language-python">prompt_wav = noise_wav(synth(meter, key, case.question, speed=speed), index)
+heard = transcribe(meter, heard_key, prompt_wav)
+answer = unpack(output_text(meter.response("audio", solve_key, solve_body)))
+# The workflow speaks this answer, transcribes the WAV, then extracts a fraction.
+solve_correct = rational_correct(answer, case.answer)
+spoken_correct = rational_correct(heard_answer, case.answer)
+passed = solve_correct and spoken_correct
+</code></pre>
+<p>Both flags compare against the original fixture oracle. The second flag does not compare with the solver's own answer. If the solver calculated the wrong fraction and the later audio stages faithfully preserved it, both flags would still be false. Therefore the three double failures do not prove that answer audio corrupted correct math.</p>
+<div aria-label="Scrollable table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Requested speed</th>
+<th style="text-align: right;">Noise amplitude in PCM units</th>
+<th>Question family in this run</th>
+<th style="text-align: right;">Passed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.75×</td>
+<td style="text-align: right;">0</td>
+<td>Drawing without replacement</td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.00×</td>
+<td style="text-align: right;">130</td>
+<td>Hadamard measurement</td>
+<td style="text-align: right;">2/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.30×</td>
+<td style="text-align: right;">390</td>
+<td>Relativistic velocity addition</td>
+<td style="text-align: right;">1/2</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.60×</td>
+<td style="text-align: right;">1,300</td>
+<td>Conditional coin probability</td>
+<td style="text-align: right;">0/2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Speed, noise, and question family were all selected by the case index modulo four. They are <strong>confounded</strong>. The scores describe four combined conditions on two items each. They cannot tell us whether faster speech, stronger noise, or the mathematical question family drove the failures. The noise is added to the question WAV. Speed is requested for both the question WAV and the spoken answer.</p>
+<div aria-label="Scrollable table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Failed row</th>
+<th>Reconstructed input</th>
+<th>Exact answer</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reason-00142</td>
+<td>Combine speeds 2/37 c and 17/41 c in the same direction using relativistic velocity addition.</td>
+<td>237/517</td>
+<td><a href="https://github.com/az9713/OpenAI-api-demo/blob/main/api_stress/evidence/project-completion/public-results.json#L595-L603">solver false, read-back false</a></td>
+</tr>
+<tr>
+<td>reason-00143</td>
+<td>Exactly two heads in 21 fair tosses conditional on at least one head.</td>
+<td>30/299593</td>
+<td><a href="https://github.com/az9713/OpenAI-api-demo/blob/main/api_stress/evidence/project-completion/public-results.json#L603-L611">solver false, read-back false</a></td>
+</tr>
+<tr>
+<td>reason-00147</td>
+<td>Exactly two heads in 10 fair tosses conditional on at least one head.</td>
+<td>15/341</td>
+<td><a href="https://github.com/az9713/OpenAI-api-demo/blob/main/api_stress/evidence/project-completion/public-results.json#L635-L643">solver false, read-back false</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The earliest recorded failure is the solved-answer checkpoint. It combines question synthesis, noise, transcription, and model reasoning, so it cannot locate the underlying failure within that chain. The public artifact omits intermediate transcripts and audio. A diagnostic follow-up could cross all speeds and noise amplitudes on the <strong>same questions</strong>, check the numeric tokens in the question transcript, run a text-only control, and compare answer read-back against both the solver output and the oracle. <a href="https://github.com/az9713/OpenAI-api-demo/blob/3351c08381163882d841dca2f5d5ce48cccd4b54/api_stress/cases.py#L17-L53">Question generator and exact math</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/3351c08381163882d841dca2f5d5ce48cccd4b54/api_stress/completion.py#L163-L175">Speed-to-fixture mapping</a></p>
+<p><strong>Earlier audio failure was different.</strong> Wave #1 hit a local WAV-header exception before any audio case was scored. The fix wrote the actual PCM frame count into the new header, and a separate retry passed all four original cases. The completion run's three wrong-answer cases finished the pipeline. <a href="https://github.com/az9713/OpenAI-api-demo/blob/main/api_stress/evidence/coverage-wave-1/README.md">Wave #1 diagnosis</a> · <a href="https://github.com/az9713/OpenAI-api-demo/tree/main/api_stress/evidence/audio-retry">Audio retry HTML and receipts</a></p>
+<h2 id="6-api-lifecycle-and-failure-checks">6. API lifecycle and failure checks</h2>
+<div aria-label="Scrollable table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>API sequence</th>
+<th>What qualified as a pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conversation state</td>
+<td>Create a Conversation, issue two Responses tied to it, delete the Conversation</td>
+<td>The second response recovers the exact code from the first exchange.</td>
+</tr>
+<tr>
+<td>Moderation</td>
+<td>POST /moderations with two benign examples</td>
+<td>Two results and neither is flagged. This is a benign-input smoke check.</td>
+</tr>
+<tr>
+<td>HTTP streaming</td>
+<td>POST /responses with stream true and parse the server-sent events</td>
+<td>At least one text delta and one completed event. This test parses a buffered stream receipt.</td>
+</tr>
+<tr>
+<td>Batch cancellation acceptance</td>
+<td>Upload JSONL, create a Batch, POST its cancel route</td>
+<td>The cancellation response reports cancelling or cancelled.</td>
+</tr>
+<tr>
+<td>Multipart upload</td>
+<td>Create an Upload, send two parts, complete using ordered part IDs, download via Files and delete</td>
+<td>The fetched bytes exactly match the concatenation of the two inputs.</td>
+</tr>
+<tr>
+<td>Terminal Batch cancellation</td>
+<td>Submit a separate cancellation fixture and poll GET /batches/{id}</td>
+<td>The runner observes cancelled. An accepted request alone is insufficient.</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-python">events = list(sse_events(response_bytes))
+finished = [body for kind, body in events if kind == "response.completed"]
+passed = len(finished) == 1 and any(kind == "response.output_text.delta"
+                                   for kind, _ in events)
+</code></pre>
+<p><strong>Result.</strong> All <strong>6/6</strong> passed. The run verifies terminal cancellation for one fixture, plus real upload completion and byte-for-byte retrieval. It does not exercise SSE reconnects or webhook delivery/replay. <a href="https://github.com/az9713/OpenAI-api-demo/blob/3351c08381163882d841dca2f5d5ce48cccd4b54/api_stress/agents_lifecycle.py#L123-L242">Lifecycle implementation</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/3351c08381163882d841dca2f5d5ce48cccd4b54/api_stress/completion.py#L149-L160">Terminal polling</a> · <a href="https://developers.openai.com/api/docs/guides/streaming-responses">Streaming guide</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/main/api_stress/evidence/project-completion/public-results.json">Lifecycle receipts</a></p>
+<h2 id="7-independent-replication">7. Independent replication</h2>
+<p>The completion run applies the same Responses schema, oracle and confidence threshold to eight separate deterministic fixture indices. This tests fresh samples from the same two harder problem families. The exact model judges are Python formulas. The run uses the replication option in the project plan. It did not submit a fine-tuning job or a hosted Evals run.</p>
+<pre><code class="language-python"># Original learned-model evaluations and the replication use disjoint indices.
+("reasoning",   lambda m, i: routed(m, i, "reasoning"),   range(840, 852))
+("replication", lambda m, i: routed(m, i, "replication"), range(1900, 1908))
+</code></pre>
+<p><strong>Result.</strong> Sol scored <strong>8/8</strong> and Astra <strong>4/8</strong> on replication. The same direction as the main set repeated on these samples. It is evidence within these fixture families, with too few cases to generalize to arbitrary physics, logic, or reasoning settings. No case escalated in replication either. <a href="https://github.com/az9713/OpenAI-api-demo/blob/3351c08381163882d841dca2f5d5ce48cccd4b54/api_stress/completion.py#L163-L175">Run design</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/main/api_stress/evidence/project-completion/public-results.json#L695-L900">Replication receipts</a></p>
+<h2 id="reading-the-receipts-and-cost-ledger">Reading the receipts and cost ledger</h2>
+<p>In the JSON file, inspect <strong>track</strong>, <strong>case</strong>, and <strong>arm</strong> before comparing scores. Read <strong>passed</strong> alongside each available component flag. For comparing model cost, <strong>cost_micros</strong> is measured in millionths of a US dollar. The routing row estimates the subset of calls that a deployed policy would select. Summing the routing rows together with both model rows would double-count those calls.</p>
+<p>The ledger recorded <strong>$0.179534</strong> in text estimates, plus <strong>$0.172968</strong> in separately identifiable hosted model text estimates, for <strong>$0.352502</strong> in identified text usage estimates. <strong>$9.196032</strong> in local reservations overlap some of those hosted estimates and also cover unsettled or unpriced operations. Reservations are not provider debits. The receipts do not establish the exact total charge or credit balance. <a href="https://github.com/az9713/OpenAI-api-demo/blob/main/api_stress/evidence/project-completion/public-results.json">Budget object in the case receipt</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/3351c08381163882d841dca2f5d5ce48cccd4b54/api_stress/transport.py">Measurement and reservations code</a></p>
+<p>For reproduction, the final job installs the repo dependencies, runs offline tests, and invokes the completion harness with explicit live mode. The final job uploads scrubbed artifacts only. Raw stdout payloads, generated media, and individual upstream request bodies are not included in the public evidence package. Running the live command again sends new billable requests. <a href="https://github.com/az9713/OpenAI-api-demo/blob/main/.github/workflows/openai-api-completion.yml">Workflow</a></p>
+<pre><code class="language-powershell">python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m api_stress.completion --live --out lab-output/completion
+</code></pre>
+<h2 id="whats-next">What's next</h2>
+<p>The two high-information improvements are a retrieval grader that separates <strong>value</strong>, <strong>format</strong>, and <strong>claim-to-source agreement</strong>, and a crossed audio experiment that can distinguish transcription errors from reasoning errors. Those would make the next set of receipts explain failures as well as count them.</p></section>
+<section aria-labelledby="actions-tab" id="actions" role="tabpanel" tabindex="0"><div class="toc">
+<ul>
+<li><a href="#the-starting-point">The starting point</a></li>
+<li><a href="#why-we-needed-it">Why we needed it</a></li>
+<li><a href="#how-the-repository-was-configured">How the repository was configured</a><ul>
+<li><a href="#read-the-workflow-as-a-recipe">Read the workflow as a recipe</a></li>
+</ul>
+</li>
+<li><a href="#follow-a-run-from-start-to-evidence">Follow a run from start to evidence</a></li>
+</ul>
+</div>
+<h1 id="how-github-actions-ran-these-tests">How GitHub Actions ran these tests</h1>
+<h2 id="the-starting-point">The starting point</h2>
+<p>The repository is the collection of code, test fixtures, and reports on GitHub. GitHub Actions is GitHub's automation service. It can take a revision of that repository, start a temporary machine, run commands from a recipe kept with the code, and store the logs and outputs. Your laptop can be closed after GitHub accepts the run. <a href="https://docs.github.com/en/actions/concepts">GitHub Actions concepts</a></p>
+<div aria-label="Scrollable table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Plain-English meaning</th>
+<th>In this project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workflow</td>
+<td>The recipe for running work. It is stored as a YAML file under .github/workflows.</td>
+<td>The pilot, coverage, audio retry, and project completion recipes.</td>
+</tr>
+<tr>
+<td>Trigger</td>
+<td>An event that starts a workflow.</td>
+<td>The pilot and coverage started from the Run workflow button. The dedicated audio retry and completion workflows also allowed a narrowly scoped push to launch one run.</td>
+</tr>
+<tr>
+<td>Run</td>
+<td>One execution of a workflow at a particular code revision with particular inputs.</td>
+<td>Coverage #1 and #2 are separate runs, even though they used the same fixture IDs.</td>
+</tr>
+<tr>
+<td>Job</td>
+<td>A group of steps scheduled together.</td>
+<td>The completion job checks out code, installs Python packages, tests, and uploads evidence.</td>
+</tr>
+<tr>
+<td>Runner</td>
+<td>The machine doing the work.</td>
+<td>GitHub provided an Ubuntu machine and the workflow set up Python 3.12.</td>
+</tr>
+<tr>
+<td>Step</td>
+<td>A command or reusable Action inside a job.</td>
+<td>Checking out the code, running unittest, and uploading results are separate steps.</td>
+</tr>
+<tr>
+<td>Secret</td>
+<td>A protected setting made available to eligible workflow steps.</td>
+<td>OPENAI_API_KEY was set in the repository's Actions secrets.</td>
+</tr>
+<tr>
+<td>Artifact</td>
+<td>A file bundle retained after a job ends.</td>
+<td>The scrubbed JSON, HTML summary, and offline-test log for a run.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="why-we-needed-it">Why we needed it</h2>
+<p>The API harness can run locally. The issue was where our <strong>automated</strong> runs were executing. Ordinary Windows PowerShell had previously reached OpenAI with the key, but the managed Codex Windows process had a host allowlist without api.openai.com. Simplifying the tests to HTTPS removed the browser, microphone, and WebSocket requirements from the first pass. An HTTPS client still needed a route to OpenAI.</p>
+<p>We chose a separately authorized GitHub-hosted runner for the paid HTTPS tests. The successful pilot proved that this runner could authenticate to OpenAI with the supplied secret and complete real requests. The older live-voice path had a separate runtime and transport issue. The final audio experiment intentionally used file-based speech and transcription. GitHub success on HTTPS does not establish that GPT Live or Realtime worked. <a href="https://github.com/az9713/OpenAI-api-demo/actions/runs/48724328796">Pilot evidence</a> · <a href="https://docs.github.com/en/actions/concepts/runners/private-networking">GitHub-hosted runner networking</a></p>
+<h2 id="how-the-repository-was-configured">How the repository was configured</h2>
+<ol>
+<li><strong>Put the test code and workflow in GitHub.</strong> The Python harness loads deterministic fixtures, calls the API, checks results, and writes receipts. The YAML tells GitHub which runner to use and which Python command to run.</li>
+<li><strong>Store the project key as a repository secret.</strong> Under Settings → Secrets and variables → Actions, the owner created OPENAI_API_KEY. A workflow expression passes that value to eligible API steps. It is not stored in Python, YAML, or the public report. The job's GitHub token and the OpenAI key are separate credentials.</li>
+<li><strong>Start with an explicit pilot.</strong> The owner opened Actions → OpenAI API Pilot → Run workflow on main. Offline unit tests came first. An authenticated HTTPS model-list request checked connectivity and credentials, then the pilot ran one paired Agents case and one lifecycle case. It passed seven live checks.</li>
+<li><strong>Run coverage with an entered balance.</strong> Coverage accepted an explicit verified balance, reserved 10%, and split the remainder using the seven planning shares. It submitted two model Batch jobs, ran the other tracks, and collected Batch results. The amount entered was an accounting limit for the harness. OpenAI billing determines actual charges.</li>
+<li><strong>Retry narrowly and close in one job.</strong> Coverage #1 exposed a WAV header bug, so an audio-only run repeated four cases. Coverage #2 used the same fixture range and served as a repeatability check. The final completion workflow ran the fresh cases and additional checks for all seven projects. That workflow used fixed per-track local reservation limits totaling $18. None of these limits was a provider billing guarantee. <a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets">Actions secrets</a> · <a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow">Manual triggers</a></li>
+</ol>
+<h3 id="read-the-workflow-as-a-recipe">Read the workflow as a recipe</h3>
+<p>The excerpt below highlights the important pieces. The real workflow pins the reusable Actions to specific revisions, limits the GitHub token to read access, and uploads only named scrubbed output files.</p>
+<pre><code class="language-yaml">on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  completion:
+    runs-on: ubuntu-latest
+    steps:
+      # The real file first checks out the repo, sets up Python, and runs unittest.
+      - name: Run remaining scope once
+        env:
+          OPENAI_API_KEY: REPOSITORY_SECRET_EXPRESSION
+        run: python -m api_stress.completion --live --out lab-output/completion
+</code></pre>
+<p>In the real YAML, REPOSITORY_SECRET_EXPRESSION is GitHub's expression for the repository secret. The step consumes it as an environment variable. It does not need the user's Windows registry, shell session, microphone, or browser. The benchmark's successful job and a passing test row mean different things. A model can answer incorrectly while the software successfully records that failure. <a href="https://github.com/az9713/OpenAI-api-demo/blob/main/.github/workflows/openai-api-completion.yml">Actual completion workflow</a></p>
+<h2 id="follow-a-run-from-start-to-evidence">Follow a run from start to evidence</h2>
+<div aria-label="Scrollable table" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/az9713/OpenAI-api-demo/actions/runs/48724328796">Pilot #2</a></td>
+<td>A green HTTPS preflight and seven live checks. This is the shortest run to learn from.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/az9713/OpenAI-api-demo/actions/runs/48726402883">Coverage #1</a></td>
+<td>Red overall because the audio step crashed, while both Batch jobs completed and GitHub uploaded partial results.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/az9713/OpenAI-api-demo/actions/runs/48728605991">Audio retry</a></td>
+<td>Four audio cases completed after the WAV fix. The other tracks were not repeated.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/az9713/OpenAI-api-demo/actions/runs/48729887046">Coverage #2</a></td>
+<td>A successful repeat of the original coverage fixtures.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/az9713/OpenAI-api-demo/actions/runs/48732300328">Project completion</a></td>
+<td>The final run, with 116 scored rows and 96 passes. Its green status confirms the harness completed.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Open the completion run and click the job under <strong>Jobs</strong>. Expand <strong>Run remaining scope once</strong> to see its log. Then return to <strong>Summary</strong>, look for <strong>Artifacts</strong>, and download <strong>openai-api-project-completion</strong>. Extract the ZIP and open report.html. Use public-results.json when you want the case IDs and the exact recorded pass/fail flags. Actions artifacts expire. We committed the scrubbed report, case results, and offline log to the repository to keep the evidence available. <a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs">GitHub documentation on run artifacts</a> · <a href="https://github.com/az9713/OpenAI-api-demo/tree/main/api_stress/evidence/project-completion">Durable output directory</a></p></section>
+</main><script>
+const tabs = Array.from(document.querySelectorAll('[role=tab]'));
+function activate(index, focus=false) {
+  tabs.forEach((tab,i) => {
+    const active = i === index;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+    if (focus && active) tab.focus();
+  });
+}
+tabs.forEach((tab,i) => {
+  tab.addEventListener('click', () => activate(i));
+  tab.addEventListener('keydown', event => {
+    const moves = {ArrowRight:(i+1)%tabs.length, ArrowLeft:(i+tabs.length-1)%tabs.length,
+                   Home:0, End:tabs.length-1};
+    if (!(event.key in moves)) return;
+    event.preventDefault();
+    activate(moves[event.key],true);
+  });
+});
+activate(location.hash === '#actions' ? 1 : 0);
+</script></body></html>
