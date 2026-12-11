@@ -10,8 +10,7 @@ from openai_api_lab.vision import VIEWS, render
 from .core import MODELS, call, client, load, save
 
 LABELS=("intact","missing_face","detached_part","indeterminate")
-ANSWER=object_schema(label={"type":"string","enum":list(LABELS)}, evidence={"type":"string"})
-CHOICE=object_schema(camera={"type":"string","enum":list(VIEWS)})
+CORPUS_LABELS=("defect_present","defect_absent","indeterminate")
 MARK=object_schema(marker={"type":"string"})
 
 def images_message(prompt, images):
@@ -52,7 +51,7 @@ def read_manifest(path):
         if not name or not name.replace("-","").replace("_","").isalnum() or name in ids:
             raise ValueError("Expected unique simple manifest ids.")
         ids.add(name)
-        if entry["label"] not in LABELS or set(entry["images"])!=set(VIEWS):
+        if entry["label"] not in set(LABELS + CORPUS_LABELS) or set(entry["images"])!=set(VIEWS):
             raise ValueError("Manifest rows require a known label and all four camera images.")
         for k,s in entry["images"].items():
             image=(root/s).resolve()
@@ -84,12 +83,14 @@ def evaluate(root,budget,case,model):
     if label=="indeterminate":
         prompt=("A material inspector asks whether calibrated numeric roughness can be recovered from these uncalibrated "
                 "renders, with unknown lighting. Select indeterminate when the evidence cannot determine roughness.")
+    categories=CORPUS_LABELS if label in CORPUS_LABELS[:2] else LABELS
     if custom_prompt:
         prompt=custom_prompt
+    answer_schema=object_schema(label={"type":"string","enum":list(categories)}, evidence={"type":"string"})
     unique=lambda mode:f"{root.name}-{name}-{model}-{mode}"
     def run(api,v,mode):
         content=images_message(prompt,{key:images[key] for key in v})
-        return decode(call(api,budget,"vision",unique(mode),model,content,ANSWER,400,5000*len(v)))
+        return decode(call(api,budget,"vision",unique(mode),model,content,answer_schema,400,5000*len(v)))
 
     with client(root/"api"/name/model) as api:
         fixed=["front","rear","top"]
