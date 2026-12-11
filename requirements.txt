@@ -5,3 +5,5 @@ beautifulsoup4>=4.12,<5
 Pillow>=11,<13
 matplotlib>=3.9,<4
 sympy>=1.13,<2
+
+-r showcase/requirements.txt

@@ -1,0 +1,11 @@
+test_benchmark_blinds_answers_and_keeps_paired_ids (test_showcase.ShowcaseTests.test_benchmark_blinds_answers_and_keeps_paired_ids) ... ok
+test_benchmark_counts_missing_duplicate_and_unrelated_evidence (test_showcase.ShowcaseTests.test_benchmark_counts_missing_duplicate_and_unrelated_evidence) ... ok
+test_budget_shared_across_instances_and_reserved_failures (test_showcase.ShowcaseTests.test_budget_shared_across_instances_and_reserved_failures) ... ok
+test_vision_captures_and_computes_paired_counts (test_showcase.ShowcaseTests.test_vision_captures_and_computes_paired_counts) ... ok
+test_voice_uses_server_reported_billable_seconds (test_showcase.ShowcaseTests.test_voice_uses_server_reported_billable_seconds) ... ok
+test_websocket_audio_transcript_close_and_receipt (test_showcase.ShowcaseTests.test_websocket_audio_transcript_close_and_receipt) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests
+
+OK
