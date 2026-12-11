@@ -1,0 +1,106 @@
+name: OpenAI API Audio Retry
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/openai-api-audio-retry.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openai-api-pilot
+  cancel-in-progress: false
+
+jobs:
+  audio:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1 && (github.event_name == 'workflow_dispatch' || github.event.before == '891767c236ca3ab8fef56e20b4b12d15e92965c6')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the WAV fix
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+
+      - name: Run offline harness and WAV regression
+        run: |
+          python -m pip install -r requirements.txt
+          mkdir -p lab-output/github-audio-retry
+          python -m unittest discover -s tests -p test_api_stress.py -v 2>&1 | tee lab-output/github-audio-retry/offline-tests.txt
+
+      - name: Retry only the four unscored audio cases
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          python - <<'PY'
+          from collections import Counter
+          from pathlib import Path
+          import os
+
+          import httpx
+
+          from api_stress.experiments import run_audio
+          from api_stress.report import render, sanitized
+          from api_stress.transport import Meter
+          from showcase.core import load, save
+
+          if not os.environ.get("OPENAI_API_KEY"):
+              raise SystemExit("Missing OPENAI_API_KEY Actions secret.")
+
+          root = Path("lab-output/github-audio-retry")
+          caps = {"audio": 950_000}
+          results = []
+          stop = False
+          with Meter(root, caps) as meter:
+              for index in range(10, 14):
+                  try:
+                      results.extend(run_audio(meter, index))
+                  except Exception as error:
+                      results.append({"track": "audio", "case": f"reason-{index:05}",
+                                      "arm": f"noise_{index % 4}", "passed": False,
+                                      "error_type": type(error).__name__})
+                      stop = isinstance(error, httpx.HTTPStatusError) and error.response.status_code in {401, 403, 429}
+                  if stop:
+                      break
+              ledger = meter.budget.report()
+
+          operations = Counter()
+          for file in (root / "private" / "receipts").glob("*.json"):
+              receipt = load(file)
+              operations[(receipt["route"], receipt["status"])] += 1
+          summary = [{"endpoint": route, "status": status, "requests": count}
+                     for (route, status), count in sorted(operations.items(), key=lambda x: str(x[0]))]
+          rows = sanitized(results)
+          save(root / "public-results.json", {"cases": rows, "budget": ledger, "operations": summary,
+                                                "scheduled_case_indices": list(range(10, 14))})
+          render(rows, ledger, "Offline harness tests passed, including the WAV header regression.",
+                 root / "report.html")
+          complete = sum("error_type" not in row for row in rows)
+          print(f"Audio cases completed end to end: {complete}/4. Exact answers after speech: {sum(row['passed'] for row in rows)}/4.")
+          if complete != 4:
+              raise SystemExit("Some audio cases did not complete. See the scrubbed results.")
+          PY
+
+      - name: Upload scrubbed audio evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: openai-api-audio-retry-results
+          path: |
+            lab-output/github-audio-retry/offline-tests.txt
+            lab-output/github-audio-retry/public-results.json
+            lab-output/github-audio-retry/report.html
+          if-no-files-found: ignore
+          retention-days: 14
