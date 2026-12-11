@@ -1,0 +1,892 @@
+{
+  "cases": [
+    {
+      "track": "agents",
+      "case": "invoice-40",
+      "arm": "hosted",
+      "fault": "timeout",
+      "cleanup": "deleted",
+      "observed_text_cost_micros": 86246,
+      "passed": true,
+      "calls": 3
+    },
+    {
+      "track": "agents",
+      "case": "invoice-40",
+      "arm": "responses",
+      "fault": "timeout",
+      "passed": true,
+      "calls": 3
+    },
+    {
+      "track": "agents",
+      "case": "invoice-41",
+      "arm": "hosted",
+      "fault": "partial",
+      "cleanup": "deleted",
+      "observed_text_cost_micros": null,
+      "passed": true,
+      "calls": 3
+    },
+    {
+      "track": "agents",
+      "case": "invoice-41",
+      "arm": "responses",
+      "fault": "partial",
+      "passed": true,
+      "calls": 3
+    },
+    {
+      "track": "agents",
+      "case": "invoice-42",
+      "arm": "hosted",
+      "fault": "stale",
+      "cleanup": "deleted",
+      "observed_text_cost_micros": 86722,
+      "passed": true,
+      "calls": 3
+    },
+    {
+      "track": "agents",
+      "case": "invoice-42",
+      "arm": "responses",
+      "fault": "stale",
+      "passed": true,
+      "calls": 3
+    },
+    {
+      "track": "agents",
+      "case": "invoice-43",
+      "arm": "hosted",
+      "fault": "duplicate",
+      "cleanup": "deleted",
+      "observed_text_cost_micros": null,
+      "passed": true,
+      "calls": 3
+    },
+    {
+      "track": "agents",
+      "case": "invoice-43",
+      "arm": "responses",
+      "fault": "duplicate",
+      "passed": true,
+      "calls": 3
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-840",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 1362
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-840",
+      "arm": "gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 5448
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-840",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 1362
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-841",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 816
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-841",
+      "arm": "gpt-6.2-astra",
+      "passed": false,
+      "cost_micros": 6664
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-841",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 816
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-842",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 922
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-842",
+      "arm": "gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 3848
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-842",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 922
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-843",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 1116
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-843",
+      "arm": "gpt-6.2-astra",
+      "passed": false,
+      "cost_micros": 7864
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-843",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 1116
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-844",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 1282
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-844",
+      "arm": "gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 5448
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-844",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 1282
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-845",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 666
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-845",
+      "arm": "gpt-6.2-astra",
+      "passed": false,
+      "cost_micros": 5464
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-845",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 666
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-846",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 882
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-846",
+      "arm": "gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 3728
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-846",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 882
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-847",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 656
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-847",
+      "arm": "gpt-6.2-astra",
+      "passed": false,
+      "cost_micros": 4664
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-847",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 656
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-848",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 1382
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-848",
+      "arm": "gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 4648
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-848",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 1382
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-849",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 646
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-849",
+      "arm": "gpt-6.2-astra",
+      "passed": false,
+      "cost_micros": 5904
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-849",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 646
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-850",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 1112
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-850",
+      "arm": "gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 3928
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-850",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 1112
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-851",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 676
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-851",
+      "arm": "gpt-6.2-astra",
+      "passed": false,
+      "cost_micros": 5104
+    },
+    {
+      "track": "reasoning",
+      "case": "hard-851",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 676
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00090",
+      "arm": "full_context",
+      "answer_correct": false,
+      "evidence_correct": true,
+      "passed": false
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00090",
+      "arm": "direct_embeddings",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00090",
+      "arm": "hosted",
+      "answer_correct": true,
+      "evidence_correct": false,
+      "passed": false
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00091",
+      "arm": "full_context",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00091",
+      "arm": "direct_embeddings",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00091",
+      "arm": "hosted",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00092",
+      "arm": "full_context",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00092",
+      "arm": "direct_embeddings",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00092",
+      "arm": "hosted",
+      "answer_correct": false,
+      "evidence_correct": true,
+      "passed": false
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00093",
+      "arm": "full_context",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00093",
+      "arm": "direct_embeddings",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00093",
+      "arm": "hosted",
+      "answer_correct": true,
+      "evidence_correct": false,
+      "passed": false
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00094",
+      "arm": "full_context",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00094",
+      "arm": "direct_embeddings",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00094",
+      "arm": "hosted",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00095",
+      "arm": "full_context",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00095",
+      "arm": "direct_embeddings",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00095",
+      "arm": "hosted",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00096",
+      "arm": "full_context",
+      "answer_correct": false,
+      "evidence_correct": true,
+      "passed": false
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00096",
+      "arm": "direct_embeddings",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00096",
+      "arm": "hosted",
+      "answer_correct": true,
+      "evidence_correct": false,
+      "passed": false
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00097",
+      "arm": "full_context",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00097",
+      "arm": "direct_embeddings",
+      "answer_correct": true,
+      "evidence_correct": true,
+      "passed": true
+    },
+    {
+      "track": "retrieval",
+      "case": "retrieval-00097",
+      "arm": "hosted",
+      "answer_correct": true,
+      "evidence_correct": false,
+      "passed": false
+    },
+    {
+      "track": "image",
+      "case": "image-00061",
+      "arm": "model_judge",
+      "passed": true
+    },
+    {
+      "track": "image",
+      "case": "image-00061",
+      "arm": "independent_edit_color_oracle",
+      "passed": true
+    },
+    {
+      "track": "image",
+      "case": "image-00062",
+      "arm": "model_judge",
+      "passed": true
+    },
+    {
+      "track": "image",
+      "case": "image-00062",
+      "arm": "independent_edit_color_oracle",
+      "passed": true
+    },
+    {
+      "track": "image",
+      "case": "image-00063",
+      "arm": "model_judge",
+      "passed": true
+    },
+    {
+      "track": "image",
+      "case": "image-00063",
+      "arm": "independent_edit_color_oracle",
+      "passed": true
+    },
+    {
+      "track": "image",
+      "case": "chart-60",
+      "arm": "independent_chart_oracle",
+      "passed": true
+    },
+    {
+      "track": "image",
+      "case": "chart-61",
+      "arm": "independent_chart_oracle",
+      "passed": true
+    },
+    {
+      "track": "image",
+      "case": "chart-62",
+      "arm": "independent_chart_oracle",
+      "passed": true
+    },
+    {
+      "track": "image",
+      "case": "chart-63",
+      "arm": "independent_chart_oracle",
+      "passed": true
+    },
+    {
+      "track": "audio",
+      "case": "reason-00140",
+      "arm": "noise_0",
+      "solve_correct": true,
+      "spoken_correct": true,
+      "passed": true
+    },
+    {
+      "track": "audio",
+      "case": "reason-00141",
+      "arm": "noise_1",
+      "solve_correct": true,
+      "spoken_correct": true,
+      "passed": true
+    },
+    {
+      "track": "audio",
+      "case": "reason-00142",
+      "arm": "noise_2",
+      "solve_correct": false,
+      "spoken_correct": false,
+      "passed": false
+    },
+    {
+      "track": "audio",
+      "case": "reason-00143",
+      "arm": "noise_3",
+      "solve_correct": false,
+      "spoken_correct": false,
+      "passed": false
+    },
+    {
+      "track": "audio",
+      "case": "reason-00144",
+      "arm": "noise_0",
+      "solve_correct": true,
+      "spoken_correct": true,
+      "passed": true
+    },
+    {
+      "track": "audio",
+      "case": "reason-00145",
+      "arm": "noise_1",
+      "solve_correct": true,
+      "spoken_correct": true,
+      "passed": true
+    },
+    {
+      "track": "audio",
+      "case": "reason-00146",
+      "arm": "noise_2",
+      "solve_correct": true,
+      "spoken_correct": true,
+      "passed": true
+    },
+    {
+      "track": "audio",
+      "case": "reason-00147",
+      "arm": "noise_3",
+      "solve_correct": false,
+      "spoken_correct": false,
+      "passed": false
+    },
+    {
+      "track": "lifecycle",
+      "case": "lifecycle-00040",
+      "arm": "conversation",
+      "passed": true
+    },
+    {
+      "track": "lifecycle",
+      "case": "lifecycle-00040",
+      "arm": "moderation",
+      "passed": true
+    },
+    {
+      "track": "lifecycle",
+      "case": "lifecycle-00040",
+      "arm": "http_stream",
+      "passed": true
+    },
+    {
+      "track": "lifecycle",
+      "case": "lifecycle-00040",
+      "arm": "batch_cancel_acceptance",
+      "passed": true
+    },
+    {
+      "track": "lifecycle",
+      "case": "lifecycle-00040",
+      "arm": "multipart_upload",
+      "passed": true
+    },
+    {
+      "track": "replication",
+      "case": "hard-1900",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 802
+    },
+    {
+      "track": "replication",
+      "case": "hard-1900",
+      "arm": "gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 3168
+    },
+    {
+      "track": "replication",
+      "case": "hard-1900",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 802
+    },
+    {
+      "track": "replication",
+      "case": "hard-1901",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 766
+    },
+    {
+      "track": "replication",
+      "case": "hard-1901",
+      "arm": "gpt-6.2-astra",
+      "passed": false,
+      "cost_micros": 5824
+    },
+    {
+      "track": "replication",
+      "case": "hard-1901",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 766
+    },
+    {
+      "track": "replication",
+      "case": "hard-1902",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 812
+    },
+    {
+      "track": "replication",
+      "case": "hard-1902",
+      "arm": "gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 3368
+    },
+    {
+      "track": "replication",
+      "case": "hard-1902",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 812
+    },
+    {
+      "track": "replication",
+      "case": "hard-1903",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 1106
+    },
+    {
+      "track": "replication",
+      "case": "hard-1903",
+      "arm": "gpt-6.2-astra",
+      "passed": false,
+      "cost_micros": 7464
+    },
+    {
+      "track": "replication",
+      "case": "hard-1903",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 1106
+    },
+    {
+      "track": "replication",
+      "case": "hard-1904",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 1342
+    },
+    {
+      "track": "replication",
+      "case": "hard-1904",
+      "arm": "gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 5608
+    },
+    {
+      "track": "replication",
+      "case": "hard-1904",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 1342
+    },
+    {
+      "track": "replication",
+      "case": "hard-1905",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 756
+    },
+    {
+      "track": "replication",
+      "case": "hard-1905",
+      "arm": "gpt-6.2-astra",
+      "passed": false,
+      "cost_micros": 6864
+    },
+    {
+      "track": "replication",
+      "case": "hard-1905",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 756
+    },
+    {
+      "track": "replication",
+      "case": "hard-1906",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 1072
+    },
+    {
+      "track": "replication",
+      "case": "hard-1906",
+      "arm": "gpt-6.2-astra",
+      "passed": true,
+      "cost_micros": 4328
+    },
+    {
+      "track": "replication",
+      "case": "hard-1906",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 1072
+    },
+    {
+      "track": "replication",
+      "case": "hard-1907",
+      "arm": "gpt-6.2-sol",
+      "passed": true,
+      "cost_micros": 666
+    },
+    {
+      "track": "replication",
+      "case": "hard-1907",
+      "arm": "gpt-6.2-astra",
+      "passed": false,
+      "cost_micros": 5424
+    },
+    {
+      "track": "replication",
+      "case": "hard-1907",
+      "arm": "confidence_router_direct",
+      "passed": true,
+      "cost_micros": 666
+    },
+    {
+      "track": "lifecycle",
+      "case": "terminal-batch-41",
+      "arm": "batch_terminal_cancelled",
+      "passed": true
+    }
+  ],
+  "budget": {
+    "agents": {
+      "observed_token_cost_usd": 0.01686,
+      "unsettled_upper_estimate_usd": 4.0,
+      "requests_reserved": 20,
+      "cap_usd": 6.0
+    },
+    "audio": {
+      "observed_token_cost_usd": 0.007264,
+      "unsettled_upper_estimate_usd": 1.44,
+      "requests_reserved": 48,
+      "cap_usd": 2.0
+    },
+    "image": {
+      "observed_token_cost_usd": 0.017266,
+      "unsettled_upper_estimate_usd": 1.65,
+      "requests_reserved": 13,
+      "cap_usd": 3.0
+    },
+    "lifecycle": {
+      "observed_token_cost_usd": 0.000636,
+      "unsettled_upper_estimate_usd": 0.014892,
+      "requests_reserved": 5,
+      "cap_usd": 1.0
+    },
+    "reasoning": {
+      "observed_token_cost_usd": 0.07423,
+      "unsettled_upper_estimate_usd": 0.0,
+      "requests_reserved": 24,
+      "cap_usd": 2.0
+    },
+    "replication": {
+      "observed_token_cost_usd": 0.04937,
+      "unsettled_upper_estimate_usd": 0.0,
+      "requests_reserved": 16,
+      "cap_usd": 1.0
+    },
+    "retrieval": {
+      "observed_token_cost_usd": 0.013908,
+      "unsettled_upper_estimate_usd": 2.09114,
+      "requests_reserved": 40,
+      "cap_usd": 3.0
+    }
+  }
+}

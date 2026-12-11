@@ -1,5 +1,7 @@
 # OpenAI API benchmark closeout
 
+See the [single completion run and final results](../project-completion/README.md) for the remaining benchmark tests.
+
 ## Coverage Wave 1
 
 [GitHub Actions run](https://github.com/az9713/OpenAI-api-demo/actions/runs/48726402883) � [Scorecard](../coverage-wave-1/README.md)
