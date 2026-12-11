@@ -298,12 +298,151 @@
     },
     "heldout": {
       "gpt-6.2-sol": {
-        "status": "in_progress",
+        "status": "completed",
         "counts": {
           "total": 1080,
-          "completed": 1073,
+          "completed": 1080,
           "failed": 0
-        }
+        },
+        "groups": {
+          "direct": {
+            "correct": 344,
+            "scheduled": 360,
+            "valid": 344,
+            "cost_micros": 656330,
+            "total_tokens": 1090362,
+            "accuracy": 0.9555555555555556,
+            "cost_per_correct_usd": 0.0019079360465116277
+          },
+          "direct/sum_cents": {
+            "correct": 90,
+            "scheduled": 90,
+            "valid": 90,
+            "cost_micros": 202810,
+            "total_tokens": 280691,
+            "accuracy": 1.0,
+            "cost_per_correct_usd": 0.002253444444444444
+          },
+          "lookup": {
+            "correct": 344,
+            "scheduled": 360,
+            "valid": 344,
+            "cost_micros": 188663,
+            "total_tokens": 120379,
+            "accuracy": 0.9555555555555556,
+            "cost_per_correct_usd": 0.0005484389534883721
+          },
+          "lookup/sum_cents": {
+            "correct": 90,
+            "scheduled": 90,
+            "valid": 90,
+            "cost_micros": 82723,
+            "total_tokens": 37079,
+            "accuracy": 1.0,
+            "cost_per_correct_usd": 0.0009191444444444445
+          },
+          "verified": {
+            "correct": 344,
+            "scheduled": 360,
+            "valid": 344,
+            "cost_micros": 205865,
+            "total_tokens": 135949,
+            "accuracy": 0.9555555555555556,
+            "cost_per_correct_usd": 0.0005984447674418604
+          },
+          "verified/sum_cents": {
+            "correct": 90,
+            "scheduled": 90,
+            "valid": 90,
+            "cost_micros": 88133,
+            "total_tokens": 41137,
+            "accuracy": 1.0,
+            "cost_per_correct_usd": 0.0009792555555555556
+          },
+          "direct/count_overdue": {
+            "correct": 74,
+            "scheduled": 90,
+            "valid": 74,
+            "cost_micros": 151090,
+            "total_tokens": 270347,
+            "accuracy": 0.8222222222222222,
+            "cost_per_correct_usd": 0.0020417567567567567
+          },
+          "lookup/count_overdue": {
+            "correct": 74,
+            "scheduled": 90,
+            "valid": 74,
+            "cost_micros": 36032,
+            "total_tokens": 27936,
+            "accuracy": 0.8222222222222222,
+            "cost_per_correct_usd": 0.00048691891891891896
+          },
+          "verified/count_overdue": {
+            "correct": 74,
+            "scheduled": 90,
+            "valid": 74,
+            "cost_micros": 39994,
+            "total_tokens": 31738,
+            "accuracy": 0.8222222222222222,
+            "cost_per_correct_usd": 0.0005404594594594595
+          },
+          "direct/latest_status": {
+            "correct": 90,
+            "scheduled": 90,
+            "valid": 90,
+            "cost_micros": 149911,
+            "total_tokens": 269836,
+            "accuracy": 1.0,
+            "cost_per_correct_usd": 0.0016656777777777777
+          },
+          "lookup/latest_status": {
+            "correct": 90,
+            "scheduled": 90,
+            "valid": 90,
+            "cost_micros": 35290,
+            "total_tokens": 27994,
+            "accuracy": 1.0,
+            "cost_per_correct_usd": 0.00039211111111111114
+          },
+          "verified/latest_status": {
+            "correct": 90,
+            "scheduled": 90,
+            "valid": 90,
+            "cost_micros": 39184,
+            "total_tokens": 31864,
+            "accuracy": 1.0,
+            "cost_per_correct_usd": 0.00043537777777777776
+          },
+          "direct/max_priority": {
+            "correct": 90,
+            "scheduled": 90,
+            "valid": 90,
+            "cost_micros": 152519,
+            "total_tokens": 269488,
+            "accuracy": 1.0,
+            "cost_per_correct_usd": 0.0016946555555555553
+          },
+          "lookup/max_priority": {
+            "correct": 90,
+            "scheduled": 90,
+            "valid": 90,
+            "cost_micros": 34618,
+            "total_tokens": 27370,
+            "accuracy": 1.0,
+            "cost_per_correct_usd": 0.0003846444444444445
+          },
+          "verified/max_priority": {
+            "correct": 90,
+            "scheduled": 90,
+            "valid": 90,
+            "cost_micros": 38554,
+            "total_tokens": 31210,
+            "accuracy": 1.0,
+            "cost_per_correct_usd": 0.00042837777777777775
+          }
+        },
+        "observed": 1080,
+        "scheduled": 1080
       },
       "gpt-6.2-astra": {
         "status": "completed",
@@ -734,8 +873,8 @@
   },
   "budget_usd": {
     "benchmark": {
-      "observed_token_cost_usd": 4.303149,
-      "unsettled_upper_estimate_usd": 7.467404,
+      "observed_token_cost_usd": 5.354007,
+      "unsettled_upper_estimate_usd": 0.0,
       "requests_reserved": 4,
       "cap_usd": 40.0
     },
@@ -752,8 +891,8 @@
       "cap_usd": 30.0
     }
   },
-  "estimated_observed_total_usd": 4.550759,
-  "unsettled_reservations_total_usd": 8.519324,
+  "estimated_observed_total_usd": 5.601617,
+  "unsettled_reservations_total_usd": 1.05192,
   "local_tests": {
     "passed": 6,
     "failed": 0

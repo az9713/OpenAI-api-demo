@@ -4,23 +4,26 @@ The strongest result so far is a measured reduction in cost from supplying relev
 
 | Experiment | Live coverage | Status |
 | --- | --- | --- |
-| Workflow reliability | Both 12-request pilot jobs and all 1,080 held-out Astra requests collected | Sol reported 1,073 of 1,080 complete. Its output file was pending at this snapshot. |
+| Workflow reliability | Both 12-request pilot jobs and all 2,160 held-out requests collected | Complete for the controlled workflow comparison. |
 | Automated Tutor-in-a-Box | Six synthetic speech inputs prepared. Backend usage recorded. | The automated review blocked full browser and WebSocket live validation. Zero completed live session receipts. |
 | 3DAEL camera evaluation | Image delivery confirmed for both models. Four pilot pairs and eight held-out pairs scored. | Partial. The live benchmark used procedural proxy geometry. The external 3DAEL scene collection was outside the completed live sample. |
 
 ## Workflow reliability
 
-Astra got 344 of 360 scheduled held-out requests correct in every arm. The outcome requires a correct answer and at least one allowed citation. All 24 pilot responses across both models passed.
+Both models returned the correct answer on all 2,160 held-out requests. Each of the six model-and-workflow combinations scored 344/360 on the stricter answer-and-citation metric. The same 16 case-repeat pairs missed across all six combinations. Each was a count-overdue case with a correct answer of zero that did not meet the citation predicate. All 24 pilot responses passed.
 
-| Astra held-out workflow | Correct | Estimated API cost | Cost per correct response |
-| --- | ---: | ---: | ---: |
-| Direct, full ledger | 344/360 | $2.620782 | $0.007619 |
-| Local lookup, reduced ledger | 344/360 | $0.750152 | $0.002181 |
-| Lookup with independent ID verification | 344/360 | $0.843640 | $0.002452 |
+| Model | Workflow | Answer and citation | Estimated API cost | Cost per correct response |
+| --- | --- | ---: | ---: | ---: |
+| GPT-6.2 Sol | Direct, full ledger | 344/360 | $0.656330 | $0.001908 |
+| GPT-6.2 Sol | Local lookup | 344/360 | $0.188663 | $0.000548 |
+| GPT-6.2 Sol | Independently verified lookup | 344/360 | $0.205865 | $0.000598 |
+| GPT-6.2 Astra | Direct, full ledger | 344/360 | $2.620782 | $0.007619 |
+| GPT-6.2 Astra | Local lookup | 344/360 | $0.750152 | $0.002181 |
+| GPT-6.2 Astra | Independently verified lookup | 344/360 | $0.843640 | $0.002452 |
 
-Lookup cost about **71% less** than direct prompting at the same aggregate score. Independent verification cost about 68% less than direct prompting. Equal totals do not establish equivalence across new tasks or guarantee that each arm passed the same cases. This synthetic experiment compared fixed application workflows with deterministic retrieval. It did not test whether a free-running agent chooses the right tool.
+Lookup cost about **71% less** than direct prompting on each model and passed the same cases. This synthetic experiment compared fixed application workflows with deterministic retrieval. It did not test whether a free-running agent chooses the right tool. The primary score retains the original evidence rule. A future version could require verifiable evidence of an exhaustive filter for zero-count answers, since an empty set of matching rows cannot supply a positive example.
 
-The [case receipts](evidence/batch-cases.csv) contain one row per collected result. The [full summary](evidence/run-summary.json) retains per-task breakdowns, scheduled and completed counts, and cost estimates. The Sol job was already submitted. Collect it with the original run manifest and output directory to avoid paying for a new submission.
+The [case receipts](evidence/batch-cases.csv) separate answer accuracy from citation validity. The [full summary](evidence/run-summary.json) retains per-task breakdowns, scheduled and completed counts, and cost estimates.
 
 ## Automated Tutor-in-a-Box
 
@@ -54,10 +57,10 @@ All six passed on Windows. See the [test receipt](evidence/offline-tests.txt) an
 
 | Allowance ledger | Observed usage estimate | Unsettled reservation |
 | --- | ---: | ---: |
-| Workflow reliability | $4.303149 | $7.467404 |
+| Workflow reliability | $5.354007 | $0.000000 |
 | 3DAEL camera evaluation | $0.247326 | $0.751800 |
 | Automated Tutor-in-a-Box | $0.000284 | $0.300120 |
-| Total | $4.550759 | $8.519324 |
+| Total | $5.601617 | $1.051920 |
 
 The ledger estimates usage from available receipts. It omits charges whose usage has yet to be reconciled. Reserved amounts are conservative estimates. Account credit and exact charges come from the OpenAI billing dashboard. The $95 allowance was not consumed.
 
