@@ -138,10 +138,10 @@ def noise_wav(data, index):
     return output.getvalue()
 
 
-def synth(meter, key, text):
+def synth(meter, key, text, *, speed=1.0):
     return meter.request("audio", key, "POST", "/audio/speech", reserve=60_000, binary=True,
                          json={"model": "gpt-4o-mini-tts", "voice": "alloy", "input": text,
-                               "response_format": "wav"})
+                               "response_format": "wav", "speed": speed})
 
 
 def transcribe(meter, key, data):
@@ -150,11 +150,11 @@ def transcribe(meter, key, data):
                          data={"model": "gpt-4o-mini-transcribe"})["text"]
 
 
-def run_audio(meter, index):
+def run_audio(meter, index, *, speed=1.0):
     case = reasoning(index)
     folder = meter.private / "audio" / case.id
     folder.mkdir(parents=True, exist_ok=True)
-    prompt_wav = noise_wav(synth(meter, case.id+"-question", case.question), index)
+    prompt_wav = noise_wav(synth(meter, case.id+"-question", case.question, speed=speed), index)
     (folder/"question.wav").write_bytes(prompt_wav)
     heard = transcribe(meter, case.id+"-heard", prompt_wav)
     body = response_body(SOL, heard + "\nReturn an exact rational number.", 500)
@@ -162,7 +162,7 @@ def run_audio(meter, index):
     split = answer.split("/")
     spoken = ("Numerator " + split[0] + ". Denominator " + split[1] + "."
               if len(split) == 2 else "The answer is " + answer + ".")
-    reply = synth(meter, case.id+"-explain", spoken)
+    reply = synth(meter, case.id+"-explain", spoken, speed=speed)
     (folder/"answer.wav").write_bytes(reply)
     returned = transcribe(meter, case.id+"-roundtrip", reply)
     heard_answer = unpack(output_text(meter.response(

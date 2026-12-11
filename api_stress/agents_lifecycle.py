@@ -40,11 +40,11 @@ def unpack(text):
     return answer.strip()
 
 
-def run_responses(meter, case, tools):
-    history = [{"role": "user", "content": RULES + "\n" + case.question}]
+def run_responses(meter, case, tools, *, rules=RULES, tools_manifest=TOOLS):
+    history = [{"role": "user", "content": rules + "\n" + case.question}]
     seen = {}
     for i in range(5):
-        body = response_body(SOL, history, tools=TOOLS, parallel_tool_calls=False,
+        body = response_body(SOL, history, tools=tools_manifest, parallel_tool_calls=False,
                              include=["reasoning.encrypted_content"])
         response = meter.response("agents", f"{case.id}-responses-{i}", body)
         items = response["output"]
@@ -82,7 +82,7 @@ class HostedAdapter:
         return self.request(method, route, **kwargs)
 
 
-def run_hosted(meter, case, tools):
+def run_hosted(meter, case, tools, *, rules=RULES, tools_manifest=TOOLS):
     label = f"{case.id}-hosted"
     adapter = HostedAdapter(meter, label)
 
@@ -91,8 +91,8 @@ def run_hosted(meter, case, tools):
             arguments = json.loads(arguments)
         return json.dumps(tools.fetch(arguments))
 
-    hosted_tools = [{k: v for k, v in tool.items() if k != "strict"} for tool in TOOLS]
-    with AgentSession(adapter, label, RULES, case.question, tools=hosted_tools, schema=ANSWER,
+    hosted_tools = [{k: v for k, v in tool.items() if k != "strict"} for tool in tools_manifest]
+    with AgentSession(adapter, label, rules, case.question, tools=hosted_tools, schema=ANSWER,
                       hosted=True, max_function_calls=4, timeout=120) as agent:
         answer = unpack(agent.result({"lookup_account": lookup}))
         receipt = load(adapter.out / "agents" / f"{label}-{agent.turn}.json")
