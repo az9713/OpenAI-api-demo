@@ -22,6 +22,6 @@ The ledger shows **$6.763016** in unsettled reservations, including the hosted-s
 
 ## Audio correction
 
-The correction writes a WAV header with the frame count derived from the PCM bytes actually read. The local regression test reproduces the placeholder-length header. All 20 offline tests passed after the correction. This archive preserves the original workflow evidence, which still records the live audio failure. The audio track still requires a live retry.
+The correction writes a WAV header with the frame count derived from the PCM bytes actually read. The local regression test reproduces the placeholder-length header. All 20 offline tests passed after the correction. This archive preserves the original workflow evidence, which still records the live audio failure. The separate [audio retry](../audio-retry/README.md) completed all four cases successfully.
 
 The archived HTML, JSON, and offline test receipt were copied from the scrubbed workflow artifact.

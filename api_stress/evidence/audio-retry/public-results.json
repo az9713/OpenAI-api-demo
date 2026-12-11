@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "track": "audio",
+      "case": "reason-00010",
+      "arm": "noise_2",
+      "solve_correct": true,
+      "spoken_correct": true,
+      "passed": true
+    },
+    {
+      "track": "audio",
+      "case": "reason-00011",
+      "arm": "noise_3",
+      "solve_correct": true,
+      "spoken_correct": true,
+      "passed": true
+    },
+    {
+      "track": "audio",
+      "case": "reason-00012",
+      "arm": "noise_0",
+      "solve_correct": true,
+      "spoken_correct": true,
+      "passed": true
+    },
+    {
+      "track": "audio",
+      "case": "reason-00013",
+      "arm": "noise_1",
+      "solve_correct": true,
+      "spoken_correct": true,
+      "passed": true
+    }
+  ],
+  "budget": {
+    "audio": {
+      "observed_token_cost_usd": 0.00415,
+      "unsettled_upper_estimate_usd": 0.72,
+      "requests_reserved": 24,
+      "cap_usd": 0.95
+    }
+  },
+  "operations": [
+    {
+      "endpoint": "/audio/speech",
+      "status": 200,
+      "requests": 8
+    },
+    {
+      "endpoint": "/audio/transcriptions",
+      "status": 200,
+      "requests": 8
+    },
+    {
+      "endpoint": "/responses",
+      "status": 200,
+      "requests": 8
+    }
+  ],
+  "scheduled_case_indices": [
+    10,
+    11,
+    12,
+    13
+  ]
+}
