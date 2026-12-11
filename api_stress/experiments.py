@@ -120,14 +120,20 @@ def noise_wav(data, index):
     src = io.BytesIO(data)
     output = io.BytesIO()
     randomizer = random.Random(index)
-    with wave.open(src, "rb") as source, wave.open(output, "wb") as target:
-        if source.getsampwidth() != 2:
+    with wave.open(src, "rb") as source:
+        params = source.getparams()
+        if params.sampwidth != 2:
             raise ValueError("Expected 16-bit PCM speech.")
-        target.setparams(source.getparams())
-        pcm = source.readframes(source.getnframes())
-        gain = (0, 130, 390, 1300)[index % 4]
-        samples = [max(-32768, min(32767, n + randomizer.randint(-gain, gain)))
-                   for (n,) in struct.iter_unpack("<h", pcm)]
+        frame_size = params.nchannels * params.sampwidth
+        pcm = source.readframes(min(params.nframes, len(data) // frame_size))
+    if not pcm or len(pcm) % frame_size:
+        raise ValueError("Expected complete PCM frames.")
+    gain = (0, 130, 390, 1300)[index % 4]
+    samples = [max(-32768, min(32767, n + randomizer.randint(-gain, gain)))
+               for (n,) in struct.iter_unpack("<h", pcm)]
+    with wave.open(output, "wb") as target:
+        # Streaming WAV headers may report a placeholder rather than the actual frame count.
+        target.setparams(params._replace(nframes=len(pcm) // frame_size))
         target.writeframes(struct.pack(f"<{len(samples)}h", *samples))
     return output.getvalue()
 

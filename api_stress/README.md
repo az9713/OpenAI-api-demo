@@ -6,6 +6,8 @@
 This harness extends the ten demos and the earlier [scale benchmark](../showcase/README.md).
 It uses synthetic data, deterministic fixture IDs, a local spending ledger, and reproducible case-level scores.
 
+See the [Coverage Wave 1 results and receipts](evidence/coverage-wave-1/README.md).
+
 ## Current status
 
 The Windows execution environment reports direct network access disabled and a managed proxy active.

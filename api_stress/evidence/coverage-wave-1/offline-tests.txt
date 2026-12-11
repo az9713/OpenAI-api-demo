@@ -1,0 +1,16 @@
+test_budget_weighting_and_immutability (test_api_stress.StressTests.test_budget_weighting_and_immutability) ... ok
+test_fault_scenarios (test_api_stress.StressTests.test_fault_scenarios) ... ok
+test_multipart_upload_orders_parts_and_deletes_file (test_api_stress.StressTests.test_multipart_upload_orders_parts_and_deletes_file) ... ok
+test_noise_preserves_pcm_format_and_duration (test_api_stress.StressTests.test_noise_preserves_pcm_format_and_duration) ... ok
+test_paid_response_receipt_is_private (test_api_stress.StressTests.test_paid_response_receipt_is_private) ... ok
+test_paired_agent_contract_preserves_tool_results_and_cleanup (test_api_stress.StressTests.test_paired_agent_contract_preserves_tool_results_and_cleanup) ... ok
+test_path_validation (test_api_stress.StressTests.test_path_validation) ... ok
+test_reasoning_and_batch (test_api_stress.StressTests.test_reasoning_and_batch) ... ok
+test_report_omits_private_fields (test_api_stress.StressTests.test_report_omits_private_fields) ... ok
+test_retrieval_distractors_and_abstention (test_api_stress.StressTests.test_retrieval_distractors_and_abstention) ... ok
+test_streaming_decoder_and_truncation (test_api_stress.StressTests.test_streaming_decoder_and_truncation) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.054s
+
+OK

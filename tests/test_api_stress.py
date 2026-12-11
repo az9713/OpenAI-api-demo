@@ -181,6 +181,20 @@ class StressTests(unittest.TestCase):
             self.assertEqual((response.getnframes(), response.getframerate()), (5, 24000))
         self.assertEqual(noisy, noise_wav(buffer.getvalue(), 1))
 
+    def test_noise_rewrites_streaming_wav_length_placeholders(self):
+        buffer = io.BytesIO()
+        samples = struct.pack("<5h", 1, 2, 3, 4, 5)
+        with wave.open(buffer, "wb") as output:
+            output.setparams((1, 2, 24000, 0, "NONE", "not compressed"))
+            output.writeframes(samples)
+        data = bytearray(buffer.getvalue())
+        struct.pack_into("<I", data, 4, 0xFFFFFFFF)
+        struct.pack_into("<I", data, data.index(b"data") + 4, 0xFFFFFFFF)
+        repaired = noise_wav(bytes(data), 0)
+        with wave.open(io.BytesIO(repaired), "rb") as result:
+            self.assertEqual(result.getnframes(), 5)
+            self.assertEqual(result.readframes(5), samples)
+
     def test_report_omits_private_fields(self):
         public = {"track": "agents", "case": "agent-001", "arm": "hosted", "passed": True}
         row = {**public, "provider_id": "do-not-publish", "raw": "do-not-publish"}
