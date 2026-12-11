@@ -17,9 +17,50 @@ td,th{padding:.6rem;border-bottom:1px solid var(--line);vertical-align:top}.tabl
 [hidden]{display:none!important}
 </style></head>
 <body><main><nav aria-label="Report sections" role="tablist">
-<button aria-controls="tests" aria-selected="true" id="tests-tab" role="tab" type="button">Projects and results</button>
+<button aria-controls="scope" aria-selected="true" id="scope-tab" role="tab" type="button">API scope and test coverage</button>
+<button aria-controls="tests" aria-selected="false" id="tests-tab" role="tab" type="button">Projects and results</button>
 <button aria-controls="actions" aria-selected="false" id="actions-tab" role="tab" type="button">How GitHub Actions ran the tests</button>
 </nav>
+<section aria-labelledby="scope-tab" id="scope" role="tabpanel" tabindex="0">
+<h1>API scope and test coverage</h1>
+<p>The OpenAI developer API reference lists <strong>26 current or preview API families</strong> under the grouping used here. OpenAI-api-demo has <strong>live evidence for 14</strong>. The count treats Conversations as a separate family, groups Administration and Fine-tuning with their subresources, and counts built-in tools under Responses.</p>
+<p>A live check establishes coverage for the operations it exercised. Listing models is a connectivity check. Collecting a Batch job and observing terminal cancellation are two distinct lifecycle checks. The API catalog is a snapshot for this report. <a href="https://developers.openai.com/api/reference/overview">OpenAI API reference</a></p>
+<h2 id="scope-live-families">14 API families with live evidence</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="API families with live evidence"><table><thead><tr><th scope="col">API family</th><th scope="col">Verified operation or workflow</th></tr></thead><tbody>
+<tr><th scope="row">Responses</th><td>Text and structured JSON, image inputs, function calling, HTTP streaming, and the Web Search, File Search, and Code Interpreter tools.</td></tr>
+<tr><th scope="row">Conversations</th><td>Created a conversation, recalled a code on a later turn, and deleted the conversation.</td></tr>
+<tr><th scope="row">Hosted Agents</th><td>Created hosted sessions, passed tool results, ran follow-ups, retrieved an artifact, and tested recovery on a synthetic ledger.</td></tr>
+<tr><th scope="row">GPT Live</th><td>A manual WebRTC tutor session exchanged speech and delegated a calculation. The automated WebSocket path passed offline checks and remains unverified live.</td></tr>
+<tr><th scope="row">Audio</th><td>Generated speech and transcribed files. The file-based tutor tested a full spoken question and answer round trip.</td></tr>
+<tr><th scope="row">Images</th><td>Generated and edited images. The final run independently checked the requested color change.</td></tr>
+<tr><th scope="row">Embeddings</th><td>Embedded questions and documents, ranked them with cosine similarity, and scored answers and evidence.</td></tr>
+<tr><th scope="row">Vector Stores</th><td>Created stores, indexed files, polled ingestion, used File Search, and cleaned up.</td></tr>
+<tr><th scope="row">Files</th><td>Uploaded inputs, retrieved content, and deleted test files.</td></tr>
+<tr><th scope="row">Uploads</th><td>Sent two parts, completed them in order, and checked that the downloaded bytes matched.</td></tr>
+<tr><th scope="row">Batch</th><td>Submitted and collected paired model jobs. A separate check observed terminal cancellation.</td></tr>
+<tr><th scope="row">Models</th><td>Listed models to verify HTTPS access and authentication.</td></tr>
+<tr><th scope="row">Moderations</th><td>Checked results for benign inputs.</td></tr>
+<tr><th scope="row">Containers</th><td>Retrieved a Code Interpreter output file and deleted the auto-provisioned container.</td></tr>
+</tbody></table></div>
+<p>Review the <a href="#tests">project walkthrough</a> for code and scoring details. The original test guide covers the Windows fixtures and the final receipt covers the scored GitHub Actions run. <a href="https://az9713.github.io/OpenAI-api-demo/tests.html">Original tests and results guide</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/main/evidence/live-windows-smoke.md">Windows smoke receipts</a> · <a href="https://github.com/az9713/OpenAI-api-demo/blob/main/api_stress/evidence/project-completion/public-results.json">Final case receipts</a></p>
+<h2 id="scope-other-families">12 current or preview API families outside the completed suite</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="API families outside the completed suite"><table><thead><tr><th scope="col">API family</th><th scope="col">Scope of this project</th></tr></thead><tbody>
+<tr><th scope="row">Responses Multi-agent beta</th><td>Standard Responses and Hosted Agents sessions were used in separate test arms.</td></tr>
+<tr><th scope="row">Chat Completions</th><td>Text requests used Responses.</td></tr>
+<tr><th scope="row">Realtime</th><td>The manual browser tutor used the distinct GPT Live session endpoint.</td></tr>
+<tr><th scope="row">ChatKit</th><td>The tutor used its own browser interface.</td></tr>
+<tr><th scope="row">Webhooks</th><td>The workflows polled job status.</td></tr>
+<tr><th scope="row">Decisions</th><td>No project test.</td></tr>
+<tr><th scope="row">Hosted Evals</th><td>Python performed the scoring in GitHub Actions.</td></tr>
+<tr><th scope="row">Fine-tuning and Graders</th><td>The multipart test used a training-file fixture. Its result covers Uploads.</td></tr>
+<tr><th scope="row">Skills</th><td>No project test.</td></tr>
+<tr><th scope="row">Safety</th><td>The Moderations smoke test covers classification. Safety alerts and cases were outside its scope.</td></tr>
+<tr><th scope="row">Content Provenance Checks</th><td>No project test.</td></tr>
+<tr><th scope="row">Administration</th><td>Organization and project management, audit logs, usage, and cost endpoints were outside this suite.</td></tr>
+</tbody></table></div>
+<h2 id="scope-legacy-and-auth">Legacy APIs and credentials</h2>
+<p>The reference separately lists legacy Realtime Beta and legacy Completions, both outside this project. Assistants and the Sora Videos API were retired. The tests used API-key authentication. Workload identity is a credential mechanism and is outside the family count. <a href="https://developers.openai.com/api/docs/assistants/migration">Assistants migration</a> · <a href="https://developers.openai.com/api/docs/deprecations">OpenAI deprecations</a></p>
+</section>
 <section aria-labelledby="tests-tab" id="tests" role="tabpanel" tabindex="0"><div class="toc">
 <ul>
 <li><a href="#1-hosted-agents-versus-responses-tool-calling">1. Hosted Agents versus Responses tool calling</a></li>
@@ -451,5 +492,12 @@ tabs.forEach((tab,i) => {
     activate(moves[event.key],true);
   });
 });
-activate(location.hash === '#actions' ? 1 : 0);
+function activateHash() {
+  const target = document.getElementById(location.hash.slice(1));
+  const panel = target && target.closest('[role=tabpanel]');
+  const index = panel ? tabs.findIndex(tab => tab.getAttribute('aria-controls') === panel.id) : 0;
+  activate(index === -1 ? 0 : index);
+}
+window.addEventListener('hashchange', activateHash);
+activateHash();
 </script></body></html>
