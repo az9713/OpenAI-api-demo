@@ -2,6 +2,8 @@
 
 Ten runnable prototypes for exploring OpenAI APIs on a $100 credit budget. Projects share a small Python command-line runner. Tutor-in-a-Box has a local browser interface.
 
+Browse the [GitHub Pages index of tests and reports](https://az9713.github.io/OpenAI-api-demo/reports.html).
+
 ## Start here
 
 From the project directory in PowerShell, use Python 3.11 or later. Project 4 accepts uncompressed PCM WAV directly and can use FFmpeg to convert other audio. Install the declared dependencies in a project-specific environment if they are missing.
@@ -86,5 +88,5 @@ python -m openai_api_lab batch-collect lab-output/benchmark/jobs.json
 
 ## Tests and open issues
 
-Open [tests.html](tests.html) in a browser from your checkout for a walkthrough of all ten live workflows and thirteen local tests. The guide pairs annotated API calls with the observed results and links to the assertions in source. See [VERIFICATION.md](VERIFICATION.md) for the verification summary and [evidence/](evidence/) for scrubbed receipts and sample outputs.
+Open the [tests and results guide on GitHub Pages](https://az9713.github.io/OpenAI-api-demo/tests.html) for a walkthrough of all ten live workflows and thirteen local tests. The guide pairs annotated API calls with the observed results and links to the assertions in source. See [VERIFICATION.md](VERIFICATION.md) for the verification summary and [evidence/](evidence/) for scrubbed receipts and sample outputs.
 

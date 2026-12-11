@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAI API Demo | Tests and reports</title>
+  <style>
+    :root { color-scheme: dark; background: #111722; color: #e6edf7; font: 16px/1.6 system-ui, sans-serif; }
+    body { margin: 0; }
+    main { max-width: 55rem; margin: auto; padding: 2rem 1.25rem 4rem; }
+    h1 { font-size: clamp(2rem, 6vw, 3.3rem); line-height: 1.15; }
+    h2 { margin-top: 2rem; }
+    a { color: #a6d7ff; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    ul { list-style: none; padding: 0; }
+    li { padding: .8rem .15rem; border-bottom: 1px solid #354255; }
+    li a { font-weight: 650; }
+    li p { color: #bcc9da; margin: .2rem 0 0; }
+  </style>
+</head>
+<body>
+<main>
+  <a href="./">OpenAI API Demo</a>
+  <h1>Tests and reports</h1>
+  <p>Read the walkthroughs, see the benchmark results, or inspect the voice demo interface.</p>
+  <section>
+    <h2>Test guides</h2>
+    <ul>
+      <li><a href="tests.html">Ten demos and test results</a><p>API examples, assertions, and scrubbed live receipts.</p></li>
+      <li><a href="api_stress/evidence/project-completion/walkthrough.html">Seven-project API walkthrough</a><p>Detailed test methods, failure analysis, and a beginner GitHub Actions tab.</p></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Benchmark reports</h2>
+    <ul>
+      <li><a href="api_stress/evidence/project-completion/report.html">Final project completion scorecard</a><p>The last follow-up run across all seven tracks.</p></li>
+      <li><a href="api_stress/evidence/coverage-closeout/closeout.html">Consolidated benchmark closeout</a><p>Coverage results across the first two runs and the audio retry.</p></li>
+      <li><a href="api_stress/evidence/coverage-closeout/report.html">Coverage run 2 scorecard</a><p>The second execution of the coverage fixtures.</p></li>
+      <li><a href="api_stress/evidence/coverage-wave-1/report.html">Coverage run 1 scorecard</a><p>The first coverage run, including the original audio failure.</p></li>
+      <li><a href="api_stress/evidence/audio-retry/report.html">Audio-only retry</a><p>The four audio cases retested after the WAV fix.</p></li>
+      <li><a href="api_stress/report.html">Offline harness scorecard</a><p>The initial local verification and planned API coverage.</p></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Demo interface</h2>
+    <ul>
+      <li><a href="openai_api_lab/tutor_static/index.html">Tutor-in-a-Box interface</a><p>Static interface preview. An interactive voice session requires the local demo server.</p></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
