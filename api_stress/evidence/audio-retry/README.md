@@ -1,6 +1,6 @@
 # Audio retry for Coverage Wave 1
 
-[GitHub Actions run](https://github.com/az9713/OpenAI-api-demo/actions/runs/48728605991) � [HTML report](report.html) � [Scrubbed receipts](public-results.json) � [Offline test receipt](offline-tests.txt)
+[GitHub Actions run](https://github.com/az9713/OpenAI-api-demo/actions/runs/48728605991) &middot; [HTML report](report.html) &middot; [Scrubbed receipts](public-results.json) &middot; [Offline test receipt](offline-tests.txt)
 
 This run retried only the four audio cases that stopped before scoring in [Coverage Wave 1](../coverage-wave-1/README.md). The corrected WAV reader accepted the provider's placeholder frame count and rebuilt a header from the PCM frames it actually read.
 

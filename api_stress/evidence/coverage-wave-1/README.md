@@ -1,6 +1,6 @@
 # OpenAI API Coverage Wave 1
 
-[GitHub Actions run](https://github.com/az9713/OpenAI-api-demo/actions/runs/48726402883) � [HTML scorecard](report.html) � [Case results and usage ledger](public-results.json) � [Wave status](wave-status.json) � [Offline test receipt](offline-tests.txt)
+[GitHub Actions run](https://github.com/az9713/OpenAI-api-demo/actions/runs/48726402883) &middot; [HTML scorecard](report.html) &middot; [Case results and usage ledger](public-results.json) &middot; [Wave status](wave-status.json) &middot; [Offline test receipt](offline-tests.txt)
 
 The workflow completed with a failing exit code. The runner passed the offline checks and HTTPS preflight and both reasoning Batch jobs completed. The file-based audio track exited before scoring its first case because the downloaded WAV header used a placeholder frame count. Four audio cases were scheduled. None reached scoring.
 

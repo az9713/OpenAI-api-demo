@@ -1,6 +1,6 @@
 # OpenAI API project completion
 
-[Actions run](https://github.com/az9713/OpenAI-api-demo/actions/runs/48732300328) � [HTML report](report.html) � [Scrubbed receipts](public-results.json) � [Offline tests](offline-tests.txt)
+[Actions run](https://github.com/az9713/OpenAI-api-demo/actions/runs/48732300328) &middot; [HTML report](report.html) &middot; [Scrubbed receipts](public-results.json) &middot; [Offline tests](offline-tests.txt)
 
 This follow-up exercised the remaining reproducible tests for the seven projects. The [prior closeout](../coverage-closeout/README.md) retains the paired Batch comparison and previous coverage results.
 

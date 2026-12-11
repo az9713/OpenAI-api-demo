@@ -42,4 +42,4 @@ Ran 36 tests in 2.236s
 
 OK (skipped=1)
 
-Report: /tmp/tmpjg24gmg7/windows-checks.json
+Report: <temporary test directory>/windows-checks.json

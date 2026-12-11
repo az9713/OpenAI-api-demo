@@ -4,7 +4,7 @@ See the [single completion run and final results](../project-completion/README.m
 
 ## Coverage Wave 1
 
-[GitHub Actions run](https://github.com/az9713/OpenAI-api-demo/actions/runs/48726402883) � [Scorecard](../coverage-wave-1/README.md)
+[GitHub Actions run](https://github.com/az9713/OpenAI-api-demo/actions/runs/48726402883) &middot; [Scorecard](../coverage-wave-1/README.md)
 
 | Track and arm | Result rows | Passed |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ USD 0.078878 in ledger text estimates, USD 0.105722 in separate hosted text esti
 
 ## Audio retry
 
-[GitHub Actions run](https://github.com/az9713/OpenAI-api-demo/actions/runs/48728605991) � [Scorecard](../audio-retry/README.md)
+[GitHub Actions run](https://github.com/az9713/OpenAI-api-demo/actions/runs/48728605991) &middot; [Scorecard](../audio-retry/README.md)
 
 | Track and arm | Result rows | Passed |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ USD 0.004150 in ledger text estimates, USD 0.000000 in separate hosted text esti
 
 ## Coverage run 2
 
-[GitHub Actions run](https://github.com/az9713/OpenAI-api-demo/actions/runs/48729887046) � [Scorecard](report.html)
+[GitHub Actions run](https://github.com/az9713/OpenAI-api-demo/actions/runs/48729887046) &middot; [Scorecard](report.html)
 
 | Track and arm | Result rows | Passed |
 | --- | --- | --- |

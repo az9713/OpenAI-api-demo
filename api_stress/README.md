@@ -1,6 +1,6 @@
 # OpenAI API stress-test harness
 
-[HTML scorecard](report.html) � [Offline test receipt](offline-tests.txt) �
+[HTML scorecard](report.html) &middot; [Offline test receipt](offline-tests.txt) &middot;
 [Scrubbed result data](public-results.json)
 
 This harness extends the ten demos and the earlier [scale benchmark](../showcase/README.md).
